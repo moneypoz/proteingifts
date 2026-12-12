@@ -1,5 +1,6 @@
 ---
 import AffiliateLink from './AffiliateLink.astro';
+import ProductPhoto from './ProductPhoto.astro';
 import type { Bundle } from '../data/bundles';
 import { bundleMath } from '../lib/catalog';
 import { formatMoney, formatPer100 } from '../lib/pricing';
@@ -23,6 +24,9 @@ const { bundles, heading = 'Three kits, with the receipt', intro } = Astro.props
         return (
           <article class:list={['bundle', { 'bundle-accent': bundle.slug === 'performance-splurge' }]} id={bundle.slug}>
             <div>
+              <div class="bundle-photos">
+                {math.items.map((item) => <ProductPhoto product={item} size="sm" link />)}
+              </div>
               <p class="kicker">{bundle.eyebrow}</p>
               <h3>{bundle.name}</h3>
               <p>{bundle.dek}</p>

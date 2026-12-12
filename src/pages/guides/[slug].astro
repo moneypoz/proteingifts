@@ -4,6 +4,7 @@ import PageIntro from '../../components/PageIntro.astro';
 import DisclosureNote from '../../components/DisclosureNote.astro';
 import ComparisonTable from '../../components/ComparisonTable.astro';
 import AffiliateLink from '../../components/AffiliateLink.astro';
+import ProductPhoto from '../../components/ProductPhoto.astro';
 import { guides, type GuidePage } from '../../data/guides';
 import { getProduct } from '../../lib/catalog';
 import { breadcrumb, faqPage, graph, itemList } from '../../lib/schema';
@@ -59,6 +60,8 @@ const jsonLd = graph(
     />
     {picks.map((product) => (
       <article class="pick" id={product.slug}>
+        <ProductPhoto product={product} size="lg" link />
+        <div>
         <p class="kicker">{product.brand}</p>
         <h3>{product.name}</h3>
         <p>{product.editorialNote}</p>
@@ -76,6 +79,7 @@ const jsonLd = graph(
         <div class="actions">
           <AffiliateLink product={product} />
           <AffiliateLink product={product} merchant="brand" variant="quiet" />
+        </div>
         </div>
       </article>
     ))}

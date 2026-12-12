@@ -1,6 +1,6 @@
 ---
 import AffiliateLink from './AffiliateLink.astro';
-import ProductVisual from './ProductVisual.astro';
+import ProductPhoto from './ProductPhoto.astro';
 import { getProduct } from '../lib/catalog';
 import { costPer100gProtein, costPerServing, formatMoney, formatPer100, totalProteinG } from '../lib/pricing';
 
@@ -12,7 +12,7 @@ const perServing = costPerServing(product);
 ---
 <section class="band" id="editors-pick">
   <div class="container spot">
-    <ProductVisual product={product} size="xl" />
+    <ProductPhoto product={product} size="xl" link />
     <div>
       <p class="kicker">Top pick</p>
       <h2>{product.brand} {product.name}</h2>

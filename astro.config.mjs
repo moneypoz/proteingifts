@@ -1,3 +1,4 @@
+import './scripts/decode-product-images.mjs';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 

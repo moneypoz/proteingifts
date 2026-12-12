@@ -1,9 +1,9 @@
 ---
 import AffiliateLink from './AffiliateLink.astro';
-import ProductVisual from './ProductVisual.astro';
+import ProductPhoto from './ProductPhoto.astro';
 import type { Product } from '../data/products';
 import { categoryLabel, finderType } from '../lib/catalog';
-import { costPer100gProtein, formatMoney, formatPer100, priceCaption } from '../lib/pricing';
+import { costPer100gProtein, formatMoney, priceCaption } from '../lib/pricing';
 
 interface Props {
   product: Product;
@@ -11,9 +11,13 @@ interface Props {
 
 const { product } = Astro.props;
 const cost = costPer100gProtein(product);
+const tag = [categoryLabel[product.category], ...product.certifications].join(' · ');
+const proteinLine = product.proteinPerServingG > 0
+  ? `${product.proteinPerServingG}g ${product.category === 'collagen' ? 'collagen' : 'protein'}${cost != null ? ` · ${formatMoney(cost)}/100g` : ''}`
+  : 'Gear · pairs with any tub';
 ---
 <article
-  class="row"
+  class="row card"
   id={product.slug}
   data-product
   data-name={product.name}
@@ -24,41 +28,25 @@ const cost = costPer100gProtein(product);
   data-cost={cost ?? ''}
   data-protein={product.proteinPerServingG}
 >
-  <ProductVisual product={product} />
-  <div>
-    <div class="badge-row">
-      {product.certifications.map((cert) => <span class="badge-key">{cert}</span>)}
-      {!product.priceChecked && <span class="badge">Planning price</span>}
-      {product.category === 'collagen' && <span class="badge">Collagen grams</span>}
-      {product.verifiedAsin && <span class="badge">{product.asin}</span>}
-    </div>
-    <p class="muted" style="margin:0">{product.brand}</p>
+  <ProductPhoto product={product} link />
+  <div class="card-body">
+    <p class="card-tag">{tag}</p>
     <h3>{product.name}</h3>
-    <p>{product.bestFor}</p>
-  </div>
-  <dl class="metrics">
-    <div>
-      <dt>Price</dt>
-      <dd>{formatMoney(product.referencePrice)}{product.priceChecked ? '' : '†'}</dd>
+    <p class="card-brand">{product.brand}</p>
+    <p class="card-note">{product.bestFor}</p>
+    <div class="card-foot">
+      <span class="card-protein">{proteinLine}</span>
+      <strong class="card-price">{formatMoney(product.referencePrice)}{product.priceChecked ? '' : '†'}</strong>
     </div>
-    <div>
-      <dt>Protein</dt>
-      <dd>{product.proteinPerServingG > 0 ? `${product.proteinPerServingG}g` : '—'}</dd>
+    <div class="card-cta">
+      <AffiliateLink product={product} />
     </div>
-    <div>
-      <dt>Per 100g</dt>
-      <dd>{cost == null ? '—' : formatMoney(cost)}</dd>
-    </div>
-  </dl>
-  <p class="fine">{priceCaption(product)}</p>
-  <details>
-    <summary>Details</summary>
-    <p>{product.editorialNote}</p>
-    {product.priceNote && <p>{product.priceNote}</p>}
-    <p class="fine">{categoryLabel[product.category]}{product.servings ? ` · ${product.servings} servings` : ''} · {formatPer100(cost)}</p>
-  </details>
-  <div class="actions">
-    <AffiliateLink product={product} />
-    <AffiliateLink product={product} merchant="brand" variant="quiet" />
+    <details>
+      <summary>Why we picked it</summary>
+      <p>{product.editorialNote}</p>
+      {product.priceNote && <p>{product.priceNote}</p>}
+      <p class="fine">{priceCaption(product)}</p>
+      <AffiliateLink product={product} merchant="brand" variant="quiet" />
+    </details>
   </div>
 </article>

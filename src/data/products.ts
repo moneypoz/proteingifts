@@ -773,3 +773,8 @@ function assertCatalog(list: Product[]): void {
 }
 
 assertCatalog(products);
+
+// Every product ships with a real retail packshot in public/images/products/<slug>.webp.
+for (const product of products) {
+  product.imageUrl ??= `/images/products/${product.slug}.webp`;
+}

@@ -1,5 +1,6 @@
 ---
 import AffiliateLink from './AffiliateLink.astro';
+import ProductPhoto from './ProductPhoto.astro';
 import type { Product } from '../data/products';
 import { categoryLabel } from '../lib/catalog';
 import { costPer100gProtein, formatMoney, formatPer100 } from '../lib/pricing';
@@ -29,8 +30,13 @@ const { products, caption } = Astro.props;
       {products.map((product) => (
         <tr id={`${product.slug}-row`}>
           <th scope="row">
-            <a href={`#${product.slug}`}>{product.name}</a>
-            <div class="fine">{product.brand} · {categoryLabel[product.category]}</div>
+            <div class="pick-cell">
+              <ProductPhoto product={product} size="sm" />
+              <div>
+                <a href={`#${product.slug}`}>{product.name}</a>
+                <div class="fine">{product.brand} · {categoryLabel[product.category]}</div>
+              </div>
+            </div>
           </th>
           <td class="num">{product.proteinPerServingG ? `${product.proteinPerServingG}g` : '—'}</td>
           <td class="num">{product.servings || '—'}</td>
