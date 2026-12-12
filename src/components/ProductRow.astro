@@ -27,26 +27,38 @@ const cost = costPer100gProtein(product);
   <ProductVisual product={product} />
   <div>
     <div class="badge-row">
-      <span class="badge">{categoryLabel[product.category]}</span>
-      {product.verifiedAsin && <span class="badge">{product.asin}</span>}
       {product.certifications.map((cert) => <span class="badge-key">{cert}</span>)}
       {!product.priceChecked && <span class="badge">Planning price</span>}
       {product.category === 'collagen' && <span class="badge">Collagen grams</span>}
+      {product.verifiedAsin && <span class="badge">{product.asin}</span>}
     </div>
     <p class="muted" style="margin:0">{product.brand}</p>
     <h3>{product.name}</h3>
-    <p>{product.editorialNote}</p>
-    <p class="fine"><strong>Best for:</strong> {product.bestFor}</p>
-    {product.priceNote && <p class="fine">{product.priceNote}</p>}
-    <div class="actions">
-      <AffiliateLink product={product} />
-      <AffiliateLink product={product} merchant="brand" variant="quiet" />
-    </div>
+    <p>{product.bestFor}</p>
   </div>
-  <div class="row-side">
-    <div class="price">{formatMoney(product.referencePrice)}{product.priceChecked ? '' : '†'}</div>
-    <div class="mono">{product.proteinPerServingG > 0 ? `${product.proteinPerServingG}g · ${product.servings} srv` : 'No protein'}</div>
-    <div class="mono">{formatPer100(cost)}</div>
-    <p class="fine">{priceCaption(product)}</p>
+  <dl class="metrics">
+    <div>
+      <dt>Price</dt>
+      <dd>{formatMoney(product.referencePrice)}{product.priceChecked ? '' : '†'}</dd>
+    </div>
+    <div>
+      <dt>Protein</dt>
+      <dd>{product.proteinPerServingG > 0 ? `${product.proteinPerServingG}g` : '—'}</dd>
+    </div>
+    <div>
+      <dt>Per 100g</dt>
+      <dd>{cost == null ? '—' : formatMoney(cost)}</dd>
+    </div>
+  </dl>
+  <p class="fine">{priceCaption(product)}</p>
+  <details>
+    <summary>Details</summary>
+    <p>{product.editorialNote}</p>
+    {product.priceNote && <p>{product.priceNote}</p>}
+    <p class="fine">{categoryLabel[product.category]}{product.servings ? ` · ${product.servings} servings` : ''} · {formatPer100(cost)}</p>
+  </details>
+  <div class="actions">
+    <AffiliateLink product={product} />
+    <AffiliateLink product={product} merchant="brand" variant="quiet" />
   </div>
 </article>

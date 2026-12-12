@@ -19,7 +19,7 @@ export const guides: GuidePage[] = [
     metaTitle: 'Protein Gifts for a Bodybuilder',
     description:
       'What to wrap for someone who already lifts: Gold Standard 5 lb and 10 lb, ISO100, Isopure, and the bars that survive a gym bag. December 2026 prices and cost per 100g.',
-    kicker: 'Guide 01',
+    kicker: 'Gift guide',
     title: 'For the bodybuilder',
     deck: 'They do not need a beginner shaker set. They need a tub they will finish, and a number you can defend.',
     paragraphs: [
@@ -79,7 +79,7 @@ export const guides: GuidePage[] = [
     metaTitle: 'Protein Gifts for Her',
     description:
       'Protein gifts for her that are not a pink tub: coffee collagen, Barebells, Orgain, fairlife, and Gold Standard if she already lifts. Pros, cons, and December 2026 prices.',
-    kicker: 'Guide 02',
+    kicker: 'Gift guide',
     title: 'For her',
     deck: 'Including the women who want the 5 lb tub. The pastel label is how this gift misses.',
     paragraphs: [
@@ -139,7 +139,7 @@ export const guides: GuidePage[] = [
     metaTitle: 'Protein Stocking Stuffers',
     description:
       'Protein stocking stuffers that fit: Pop-Tarts Protein, a Helimix, and what to leave out, including the 24-bag Quest chip pack. Sizes, prices, and gift tips.',
-    kicker: 'Guide 03',
+    kicker: 'Gift guide',
     title: 'Stocking stuffers',
     deck: 'The constraint is the sock, then the price. A 12-pack of shakes is a doorstep.',
     paragraphs: [
@@ -199,7 +199,7 @@ export const guides: GuidePage[] = [
     metaTitle: 'Vegan Protein Gifts',
     description:
       'Vegan protein gifts without the collagen mistake: Orgain Organic, Momentous plant protein with NSF Certified for Sport, and the gear that adds zero grams.',
-    kicker: 'Guide 04',
+    kicker: 'Gift guide',
     title: 'Vegan protein gifts',
     deck: 'The aisle is thin on purpose. Collagen is not a plant protein, and neither is a whey bar.',
     paragraphs: [

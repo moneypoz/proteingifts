@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
 import { breadcrumb, graph } from '../lib/schema';
 
-const description = 'Protein Gifts is an independent desk that compares protein presents by cost per 100 grams of protein and whether someone will actually use them.';
+const description = 'Protein Gifts compares protein presents by cost per 100 grams of protein and whether someone will actually use them.';
 const jsonLd = graph(breadcrumb([
   { name: 'Home', path: '/' },
   { name: 'About', path: '/about' },
@@ -11,9 +11,9 @@ const jsonLd = graph(breadcrumb([
 ---
 <Base title="About Protein Gifts" description={description} jsonLd={jsonLd}>
   <PageIntro
-    kicker="The desk"
+    kicker="About"
     title="About"
-    deck="A small gift desk for people buying protein for someone else."
+    deck="Independent picks for people buying protein as a gift."
     crumbs={[{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }]}
   />
   <div class="container"><div class="prose">

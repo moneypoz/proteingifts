@@ -14,21 +14,18 @@ const title = 'Protein Gifts | Tubs, Bars, and Bundles Priced per 100g';
 ---
 <Base title={title} description={description} jsonLd={websiteGraph(description)}>
   <div class="container hero">
-    <div>
-      <p class="kicker">December 2026 desk</p>
-      <h1>The 5 lb tub is $105.99.</h1>
-      <p class="deck">Gold Standard, Double Rich Chocolate, on December 10. The table is the gift. The bar under it filters the rest.</p>
-      <p class="trust">
-        <span>Independent gift picks</span>
-        <span aria-hidden="true">·</span>
-        <span>Compared by protein-per-dollar & giftability</span>
-        <span aria-hidden="true">·</span>
-        <span>Updated Dec 2026</span>
-      </p>
+    <div class="hero-copy">
+      <h1>Protein gifts people actually use.</h1>
+      <p class="deck">Tubs, bars, shakes, and gear with one dated price each. Compared by protein per dollar, and by whether it gets finished.</p>
+      <div class="budget-pills">
+        <a href="/under-25">Under $25</a>
+        <a href="/under-50">Under $50</a>
+        <a href="/under-100">Under $100</a>
+        <a href="/100-plus">$100+</a>
+      </div>
       <div class="hero-actions">
         <a class="btn-primary" href="#finder">Find a gift</a>
-        <a class="btn-quiet" href="#editors-pick">Editor’s #1 pick</a>
-        <a class="btn-quiet" href="#bundles">Three bundles</a>
+        <a class="btn-quiet" href="#editors-pick">Top pick</a>
       </div>
     </div>
     <GiftTable />
@@ -37,8 +34,8 @@ const title = 'Protein Gifts | Tubs, Bars, and Bundles Priced per 100g';
   <Spotlight />
   <BundleList
     bundles={bundles}
-    heading="Three kits, with the receipt"
-    intro="Stocking, starter, splurge. Each line is a product on this desk, not a made-up bundle SKU."
+    heading="Ready-made gift sets"
+    intro="Three kits. Every line is a real product, with the same reference price as the card."
   />
   <GuideIndex />
   <MethodologyStrip />

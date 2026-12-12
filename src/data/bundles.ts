@@ -10,7 +10,7 @@ export interface Bundle {
 export const heroBundle: Bundle = {
   slug: 'unwrap',
   name: 'The unwrap',
-  eyebrow: 'On the table',
+  eyebrow: 'Featured',
   dek: 'A tub they recognize, a stainless shaker, and a candy-bar box. Click a piece.',
   itemSlugs: ['on-gold-standard-5lb', 'strada-insulated', 'barebells-variety'],
   footnote: 'The shaker is a planning price. The tub and the bar box were priced from public pages.',

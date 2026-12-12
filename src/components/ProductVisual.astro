@@ -8,37 +8,25 @@ interface Props {
 }
 
 const { product, size = 'md' } = Astro.props;
-const proteinLabel = product.proteinPerServingG > 0
-  ? `${product.proteinPerServingG}g protein`
-  : 'Gear';
-const servingsLabel = product.servings > 0 ? `${product.servings} servings` : categoryLabel[product.category];
 const cost = product.proteinPerServingG > 0 && product.servings > 0
   ? (product.referencePrice / (product.proteinPerServingG * product.servings)) * 100
   : null;
-const shelf = size === 'xl'
-  ? (product.verifiedAsin ? product.asin : 'Search')
-  : (product.verifiedAsin ? 'Listed' : 'Search');
+const unit = product.proteinPerServingG > 0
+  ? `grams · ${product.servings} servings`
+  : categoryLabel[product.category];
 ---
-{product.imageUrl ? (
-  <div class:list={['pack', 'has-photo', size]}>
-    <img src={product.imageUrl} alt={`${product.brand} ${product.name}`} />
-    <div class="pack-bottom">
-      <span class="protein-pill">{proteinLabel}</span>
-      <span class="cost-pill">{servingsLabel}</span>
-      {cost != null && <span class="cost-pill">{`$${cost.toFixed(2)} / 100g`}</span>}
+<div class:list={['tile', size, product.imageUrl && 'has-photo']}>
+  {product.imageUrl && <img src={product.imageUrl} alt={`${product.brand} ${product.name}`} />}
+  <div class="tile-body">
+    <div class="tile-row">
+      <span class="pill">{categoryLabel[product.category]}</span>
+      {cost != null
+        ? <span class="pill pill-gold">{`$${cost.toFixed(2)} / 100g`}</span>
+        : <span class="pill">{product.verifiedAsin ? 'Listed' : 'Search'}</span>}
     </div>
+    <p class="tile-figure">
+      {product.proteinPerServingG > 0 ? product.proteinPerServingG : '—'}<span>{product.proteinPerServingG > 0 ? 'g' : ''}</span>
+    </p>
+    <p class="tile-unit">{unit}</p>
   </div>
-) : (
-  <div class:list={['pack', `pack-${product.pack}`, size]}>
-    <div class="pack-top">
-      <span>{categoryLabel[product.category]}</span>
-      <span>{shelf}</span>
-    </div>
-    <div class="pack-mark" aria-hidden="true">{product.mark}</div>
-    <div class="pack-bottom">
-      <span class="protein-pill">{proteinLabel}</span>
-      <span class="cost-pill">{servingsLabel}</span>
-      {cost != null && <span class="cost-pill">{`$${cost.toFixed(2)} / 100g`}</span>}
-    </div>
-  </div>
-)}
+</div>
