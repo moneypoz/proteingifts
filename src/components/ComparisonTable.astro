@@ -1,0 +1,45 @@
+---
+import AffiliateLink from './AffiliateLink.astro';
+import type { Product } from '../data/products';
+import { categoryLabel } from '../lib/catalog';
+import { costPer100gProtein, formatMoney, formatPer100 } from '../lib/pricing';
+
+interface Props {
+  products: Product[];
+  caption: string;
+}
+
+const { products, caption } = Astro.props;
+---
+<div class="table-scroll">
+  <table class="data">
+    <caption class="fine" style="caption-side:bottom;text-align:left;padding:0.7rem 0">{caption}</caption>
+    <thead>
+      <tr>
+        <th scope="col">Pick</th>
+        <th scope="col">Protein</th>
+        <th scope="col">Servings</th>
+        <th scope="col">Reference price</th>
+        <th scope="col">Per 100g</th>
+        <th scope="col">Best for</th>
+        <th scope="col">Link</th>
+      </tr>
+    </thead>
+    <tbody>
+      {products.map((product) => (
+        <tr id={`${product.slug}-row`}>
+          <th scope="row">
+            <a href={`#${product.slug}`}>{product.name}</a>
+            <div class="fine">{product.brand} · {categoryLabel[product.category]}</div>
+          </th>
+          <td class="num">{product.proteinPerServingG ? `${product.proteinPerServingG}g` : '—'}</td>
+          <td class="num">{product.servings || '—'}</td>
+          <td class="num">{formatMoney(product.referencePrice)}{product.priceChecked ? '' : '†'}</td>
+          <td class="num">{formatPer100(costPer100gProtein(product))}</td>
+          <td>{product.bestFor}</td>
+          <td><AffiliateLink product={product} variant="quiet" /></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,44 @@
+---
+import type { Product } from '../data/products';
+import { categoryLabel } from '../lib/catalog';
+
+interface Props {
+  product: Product;
+  size?: 'md' | 'lg' | 'xl';
+}
+
+const { product, size = 'md' } = Astro.props;
+const proteinLabel = product.proteinPerServingG > 0
+  ? `${product.proteinPerServingG}g protein`
+  : 'Gear';
+const servingsLabel = product.servings > 0 ? `${product.servings} servings` : categoryLabel[product.category];
+const cost = product.proteinPerServingG > 0 && product.servings > 0
+  ? (product.referencePrice / (product.proteinPerServingG * product.servings)) * 100
+  : null;
+const shelf = size === 'xl'
+  ? (product.verifiedAsin ? product.asin : 'Search')
+  : (product.verifiedAsin ? 'Listed' : 'Search');
+---
+{product.imageUrl ? (
+  <div class:list={['pack', 'has-photo', size]}>
+    <img src={product.imageUrl} alt={`${product.brand} ${product.name}`} />
+    <div class="pack-bottom">
+      <span class="protein-pill">{proteinLabel}</span>
+      <span class="cost-pill">{servingsLabel}</span>
+      {cost != null && <span class="cost-pill">{`$${cost.toFixed(2)} / 100g`}</span>}
+    </div>
+  </div>
+) : (
+  <div class:list={['pack', `pack-${product.pack}`, size]}>
+    <div class="pack-top">
+      <span>{categoryLabel[product.category]}</span>
+      <span>{shelf}</span>
+    </div>
+    <div class="pack-mark" aria-hidden="true">{product.mark}</div>
+    <div class="pack-bottom">
+      <span class="protein-pill">{proteinLabel}</span>
+      <span class="cost-pill">{servingsLabel}</span>
+      {cost != null && <span class="cost-pill">{`$${cost.toFixed(2)} / 100g`}</span>}
+    </div>
+  </div>
+)}

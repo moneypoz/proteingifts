@@ -1,0 +1,89 @@
+---
+const path = Astro.url.pathname;
+const budgets = [
+  ['/under-25', 'Under $25'],
+  ['/under-50', 'Under $50'],
+  ['/under-100', 'Under $100'],
+  ['/100-plus', '$100+'],
+] as const;
+const guideLinks = [
+  ['/guides/for-the-bodybuilder', 'For the bodybuilder'],
+  ['/guides/for-her', 'For her'],
+  ['/guides/stocking-stuffers', 'Stocking stuffers'],
+  ['/guides/vegan', 'Vegan'],
+] as const;
+---
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="/" aria-label="Protein Gifts, home">
+      <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="2" fill="#1B5E3F"></rect>
+        <path d="M8 13h16v12H8z" fill="none" stroke="#FAF8F5" stroke-width="1.6"></path>
+        <path d="M16 13v12M8 18h16" stroke="#FAF8F5" stroke-width="1.6"></path>
+        <path d="M16 13c-2.2-3.4-6.2-3.2-6.2-1.2S13.8 13 16 13s6.2.8 6.2-1.2S18.2 9.6 16 13z" fill="none" stroke="#FAF8F5" stroke-width="1.4"></path>
+      </svg>
+      <span class="logo-word">Protein Gifts</span>
+    </a>
+    <nav class="desk-nav" aria-label="Primary">
+      <a href="/#finder" aria-current={path === '/' ? 'page' : undefined}>Gift finder</a>
+      <details class="nav-drop">
+        <summary>Budgets</summary>
+        <div class="drop">
+          {budgets.map(([href, label]) => (
+            <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>
+          ))}
+        </div>
+      </details>
+      <details class="nav-drop">
+        <summary>Guides</summary>
+        <div class="drop">
+          {guideLinks.map(([href, label]) => (
+            <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>
+          ))}
+        </div>
+      </details>
+      <a href="/how-we-pick" aria-current={path === '/how-we-pick' ? 'page' : undefined}>How we pick</a>
+    </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+  </div>
+  <div class="mobile-nav" id="mobile-nav" hidden>
+    <a href="/#finder">Gift finder</a>
+    <p class="mobile-label">Budgets</p>
+    {budgets.map(([href, label]) => <a href={href}>{label}</a>)}
+    <p class="mobile-label">Guides</p>
+    {guideLinks.map(([href, label]) => <a href={href}>{label}</a>)}
+    <p class="mobile-label">The desk</p>
+    <a href="/how-we-pick">How we pick</a>
+    <a href="/partners">Partners</a>
+    <a href="/about">About</a>
+    <a href="/disclosure">Disclosure</a>
+  </div>
+</header>
+
+<script>
+  const button = document.querySelector('.menu-btn');
+  const panel = document.getElementById('mobile-nav');
+  if (button instanceof HTMLButtonElement && panel) {
+    const close = () => {
+      button.setAttribute('aria-expanded', 'false');
+      panel.hidden = true;
+      button.textContent = 'Menu';
+    };
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', open ? 'false' : 'true');
+      panel.hidden = open;
+      button.textContent = open ? 'Menu' : 'Close';
+    });
+    panel.addEventListener('click', (event) => {
+      if (event.target instanceof HTMLAnchorElement) close();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+        close();
+        button.focus();
+      }
+    });
+  }
+</script>

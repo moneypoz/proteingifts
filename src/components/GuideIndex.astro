@@ -1,0 +1,18 @@
+---
+import { guides } from '../data/guides';
+---
+<section class="band" id="guides">
+  <div class="container">
+    <p class="kicker">Gift guides</p>
+    <h2>Four ways the brief usually arrives</h2>
+    <div class="guide-index">
+      {guides.map((guide, index) => (
+        <a href={guide.path}>
+          <span class="guide-num">0{index + 1}</span>
+          <strong>{guide.title}</strong>
+          <span class="fine">{guide.deck}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

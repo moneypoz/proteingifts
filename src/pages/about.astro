@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { breadcrumb, graph } from '../lib/schema';
+
+const description = 'Protein Gifts is an independent desk that compares protein presents by cost per 100 grams of protein and whether someone will actually use them.';
+const jsonLd = graph(breadcrumb([
+  { name: 'Home', path: '/' },
+  { name: 'About', path: '/about' },
+]));
+---
+<Base title="About Protein Gifts" description={description} jsonLd={jsonLd}>
+  <PageIntro
+    kicker="The desk"
+    title="About"
+    deck="A small gift desk for people buying protein for someone else."
+    crumbs={[{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }]}
+  />
+  <div class="container"><div class="prose">
+    <p>Protein Gifts publishes a short catalog: tubs, bars, shakes, snacks, collagen, and a few pieces of gear that make those gifts usable. The December 2026 edition is built around one public fact. The 5 lb Gold Standard people expect to spend fifty dollars on was $105.99 on December 10.</p>
+    <p>We are not a lab, a clinic, or a brand. We do not invent a reviewer with a biography. The method is on <a href="/how-we-pick">How we pick</a>, and the money is explained on <a href="/disclosure">the disclosure</a>.</p>
+    <p>Corrections and partnership notes go to <a href="mailto:partners@proteingifts.com">partners@proteingifts.com</a>. If a price, serving count, or ASIN is wrong, that inbox is the right one. The tables are only as good as the last date printed on them.</p>
+    </div>
+  </div>
+</Base>

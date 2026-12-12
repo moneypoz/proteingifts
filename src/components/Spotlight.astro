@@ -1,0 +1,50 @@
+---
+import AffiliateLink from './AffiliateLink.astro';
+import ProductVisual from './ProductVisual.astro';
+import { getProduct } from '../lib/catalog';
+import { costPer100gProtein, costPerServing, formatMoney, formatPer100, totalProteinG } from '../lib/pricing';
+
+const product = getProduct('on-gold-standard-5lb');
+const iso = getProduct('dymatize-iso100');
+const big = getProduct('on-gold-standard-10lb');
+const cost = costPer100gProtein(product);
+const perServing = costPerServing(product);
+---
+<section class="band" id="editors-pick">
+  <div class="container spot">
+    <ProductVisual product={product} size="xl" />
+    <div>
+      <p class="kicker">Editor’s #1 gift pick</p>
+      <h2>{product.brand} {product.name}</h2>
+      <p>
+        This is the tub people can name before they open the card. It is not the cheapest protein on the desk.
+        {formatPer100(cost)} still beats {iso.brand} {iso.name} at {formatPer100(costPer100gProtein(iso))}.
+        The 10 lb size is {formatPer100(costPer100gProtein(big))} if they can store it and the listing is actually in stock.
+      </p>
+      <table class="macros">
+        <tbody>
+          <tr><th scope="row">Reference price</th><td class="num">{formatMoney(product.referencePrice)}</td></tr>
+          <tr><th scope="row">Protein</th><td class="num">{product.proteinPerServingG}g × {product.servings} servings</td></tr>
+          <tr><th scope="row">In the tub</th><td class="num">{totalProteinG(product).toLocaleString('en-US')}g</td></tr>
+          <tr><th scope="row">Per serving</th><td class="num">{perServing == null ? '—' : formatMoney(perServing)}</td></tr>
+          <tr><th scope="row">Per 100g protein</th><td class="num">{formatPer100(cost)}</td></tr>
+        </tbody>
+      </table>
+      <div class="proscons">
+        <div>
+          <h3>Pros</h3>
+          <ul>{product.pros.map((item) => <li>{item}</li>)}</ul>
+        </div>
+        <div>
+          <h3>Cons</h3>
+          <ul>{product.cons.map((item) => <li>{item}</li>)}</ul>
+        </div>
+      </div>
+      <p class="fine">{product.editorialNote}</p>
+      <div class="actions">
+        <AffiliateLink product={product} />
+        <AffiliateLink product={product} merchant="brand" variant="quiet" label="Optimum Nutrition" />
+      </div>
+    </div>
+  </div>
+</section>

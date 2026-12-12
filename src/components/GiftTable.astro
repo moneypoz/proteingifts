@@ -1,0 +1,128 @@
+---
+import AffiliateLink from './AffiliateLink.astro';
+import ProductVisual from './ProductVisual.astro';
+import { heroBundle } from '../data/bundles';
+import { amazonAttrs, amazonLabel } from '../lib/affiliate';
+import { bundleMath } from '../lib/catalog';
+import { costPer100gProtein, formatMoney, formatPer100, totalProteinG } from '../lib/pricing';
+
+const math = bundleMath(heroBundle);
+const first = math.items[0];
+const specs = math.items.map((product) => ({
+  slug: product.slug,
+  brand: product.brand,
+  name: product.name,
+  note: product.bestFor,
+  protein: product.proteinPerServingG,
+  servings: product.servings,
+  total: totalProteinG(product),
+  price: formatMoney(product.referencePrice),
+  cost: formatPer100(costPer100gProtein(product)),
+  checked: product.priceChecked,
+  href: amazonAttrs(product).href,
+  label: amazonLabel(product),
+}));
+---
+<div class="gift-table" data-gift-table>
+  <p class="kicker">{heroBundle.eyebrow}</p>
+  <div class="stage">
+    {math.items.map((product, index) => (
+      <button class="piece" type="button" data-slug={product.slug} aria-pressed={index === 0 ? 'true' : 'false'}>
+        <ProductVisual product={product} size="lg" />
+        <span class="piece-meta">
+          <span>{product.brand}</span>
+          <span class="mono">{formatMoney(product.referencePrice)}{product.priceChecked ? '' : '†'}</span>
+        </span>
+      </button>
+    ))}
+    <div class="spec" data-spec>
+      <p class="kicker" data-field="brand">{first.brand}</p>
+      <h2 data-field="name">{first.name}</h2>
+      <p class="mono" data-field="stats">
+        {first.proteinPerServingG > 0
+          ? `${first.proteinPerServingG}g · ${first.servings} servings · ${totalProteinG(first).toLocaleString('en-US')}g in the pack`
+          : 'Gear · 0g protein'}
+        {' · '}
+        {formatPer100(costPer100gProtein(first))}
+      </p>
+      <p data-field="note">{first.bestFor}</p>
+      <div class="actions">
+        <a class="btn-primary" data-field="link" {...amazonAttrs(first)}>{amazonLabel(first)}</a>
+        <AffiliateLink product={first} merchant="brand" variant="quiet" />
+      </div>
+    </div>
+    <dl class="totals">
+      <div>
+        <dt>Bundle price</dt>
+        <dd>{formatMoney(math.price)}</dd>
+      </div>
+      <div>
+        <dt>Total protein</dt>
+        <dd>{math.protein.toLocaleString('en-US')}g</dd>
+      </div>
+      <div>
+        <dt>Per 100g</dt>
+        <dd>{formatPer100(math.costPer100)}</dd>
+      </div>
+    </dl>
+  </div>
+  <p class="fine">{math.allPricesChecked ? 'Every price on this table was checked.' : heroBundle.footnote}</p>
+</div>
+
+<script type="application/json" id="gift-specs" set:html={JSON.stringify(specs)} />
+<script>
+  const specNode = document.getElementById('gift-specs');
+  const specs = JSON.parse(specNode?.textContent || '[]') as {
+    slug: string;
+    brand: string;
+    name: string;
+    note: string;
+    protein: number;
+    servings: number;
+    total: number;
+    price: string;
+    cost: string;
+    href: string;
+    label: string;
+  }[];
+  const root = document.querySelector('[data-gift-table]');
+  if (root) {
+    const spec = root.querySelector('[data-spec]');
+    const buttons = [...root.querySelectorAll('.piece')];
+    const bySlug = new Map(specs.map((item) => [item.slug, item]));
+    const show = (slug: string) => {
+      const item = bySlug.get(slug);
+      if (!item || !spec) return;
+      const brand = spec.querySelector('[data-field="brand"]');
+      const name = spec.querySelector('[data-field="name"]');
+      const stats = spec.querySelector('[data-field="stats"]');
+      const note = spec.querySelector('[data-field="note"]');
+      const link = spec.querySelector('[data-field="link"]');
+      if (brand) brand.textContent = item.brand;
+      if (name) name.textContent = item.name;
+      if (stats) {
+        stats.textContent = item.protein > 0
+          ? `${item.protein}g · ${item.servings} servings · ${item.total.toLocaleString('en-US')}g in the pack · ${item.cost}`
+          : `Gear · 0g protein · ${item.price}`;
+      }
+      if (note) note.textContent = item.note;
+      if (link instanceof HTMLAnchorElement) {
+        link.href = item.href;
+        link.textContent = item.label;
+        link.dataset.affiliateProduct = item.slug;
+      }
+      for (const button of buttons) {
+        if (button instanceof HTMLButtonElement) {
+          button.setAttribute('aria-pressed', button.dataset.slug === slug ? 'true' : 'false');
+        }
+      }
+    };
+    root.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const button = target.closest('.piece');
+      if (!(button instanceof HTMLButtonElement) || !button.dataset.slug) return;
+      show(button.dataset.slug);
+    });
+  }
+</script>

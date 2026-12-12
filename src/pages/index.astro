@@ -1,117 +1,45 @@
 ---
 import Base from '../layouts/Base.astro';
-import ProductCard from '../components/ProductCard.astro';
+import GiftTable from '../components/GiftTable.astro';
+import GiftFinder from '../components/GiftFinder.astro';
+import Spotlight from '../components/Spotlight.astro';
+import BundleList from '../components/BundleList.astro';
+import GuideIndex from '../components/GuideIndex.astro';
+import MethodologyStrip from '../components/MethodologyStrip.astro';
+import { bundles } from '../data/bundles';
+import { websiteGraph } from '../lib/schema';
 
-const bestsellers = [
-  { name: "Optimum Nutrition Gold Standard 100% Whey", tag: "Best Seller", rating: "4.6 ★ (260k+)", price: "$37–$48", note: "The classic daily driver" },
-  { name: "Premier Protein Shake 12-Pack", tag: "RTD", rating: "4.6–4.7 ★", price: "$20–$28", note: "Ready-to-drink convenience" },
-  { name: "Barebells Protein Bars Variety", tag: "Favorite", rating: "4.4–4.7 ★", price: "$30–$33", note: "Tastes like dessert" },
-  { name: "Dymatize ISO100 Isolate", tag: "Lean", rating: "4.5 ★", price: "$42–$53", note: "Fast-absorbing isolate" },
-  { name: "Orgain Organic Vegan Protein", tag: "Plant", rating: "4.5 ★", price: "$30–$32", note: "Clean plant option" },
-  { name: "Quest Protein Bars Variety", tag: "Snack", rating: "4.3–4.4 ★", price: "$26–$30", note: "Reliable on-the-go" }
-];
-
-const unique = [
-  { name: "Quest Protein Chips Variety Pack", tag: "Crunchy", rating: "4.4–4.5 ★", price: "$25–$30", note: "18–20g protein chips" },
-  { name: "Pop-Tarts Protein", tag: "Nostalgic", rating: "4.3 ★", price: "$3.50–$12", note: "Childhood favorite upgraded" },
-  { name: "Legendary Foods Protein Pastry", tag: "Sweet", rating: "4.0 ★", price: "$27", note: "22g protein toaster pastry" },
-  { name: "Legendary Protein Chips", tag: "Unique", rating: "4.6 ★", price: "$37", note: "22g popped not fried" },
-  { name: "Pure Protein Popped Crisps", tag: "Light", rating: "4.3 ★", price: "$24", note: "Air-popped high protein" },
-  { name: "Quest Cheese Crackers", tag: "Savory", rating: "4.4 ★", price: "$22", note: "Real cheese + protein" }
-];
+const description = 'Independent protein gift picks for December 2026. One dated price per product, cost per 100 grams of protein, and a filter that works in the browser.';
+const title = 'Protein Gifts | Tubs, Bars, and Bundles Priced per 100g';
 ---
-<Base title="Protein Gifts | Premium Protein Gift Ideas Sorted by Budget">
-  <header>
-    <div class="container">
-      <nav>
-        <div class="logo">Protein<span>Gifts</span></div>
-        <ul>
-          <li><a href="#bestsellers">Bestsellers</a></li>
-          <li><a href="#unique">Unique Finds</a></li>
-          <li><a href="#guides">Guides</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <section class="hero">
-    <div class="container">
-      <h1>Protein gifts that<br><span>actually get used.</span></h1>
-      <p>Curated for every protein user. Sorted by budget. Only the ones people love — from classic tubs to unique snacks like protein chips and Pop-Tarts Protein.</p>
-      <div class="budgets">
-        <div class="budget-pill active">All</div>
-        <div class="budget-pill">Under $25</div>
-        <div class="budget-pill">Under $50</div>
-        <div class="budget-pill">Under $100</div>
-        <div class="budget-pill">$100+</div>
+<Base title={title} description={description} jsonLd={websiteGraph(description)}>
+  <div class="container hero">
+    <div>
+      <p class="kicker">December 2026 desk</p>
+      <h1>The 5 lb tub is $105.99.</h1>
+      <p class="deck">Gold Standard, Double Rich Chocolate, on December 10. The table is the gift. The bar under it filters the rest.</p>
+      <p class="trust">
+        <span>Independent gift picks</span>
+        <span aria-hidden="true">·</span>
+        <span>Compared by protein-per-dollar & giftability</span>
+        <span aria-hidden="true">·</span>
+        <span>Updated Dec 2026</span>
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#finder">Find a gift</a>
+        <a class="btn-quiet" href="#editors-pick">Editor’s #1 pick</a>
+        <a class="btn-quiet" href="#bundles">Three bundles</a>
       </div>
     </div>
-  </section>
-
-  <section class="section" id="bestsellers">
-    <div class="container">
-      <h2 class="section-title">Most Loved by Lifters</h2>
-      <p class="section-sub">High-volume bestsellers that convert and get used daily.</p>
-      <div class="grid">
-        {bestsellers.map(item => <ProductCard {...item} />)}
-      </div>
-    </div>
-  </section>
-
-  <section class="section unique" id="unique">
-    <div class="container">
-      <h2 class="section-title">Unique Protein Finds</h2>
-      <p class="section-sub">The fun stuff — protein chips, Pop-Tarts Protein, pastries, and more.</p>
-      <div class="grid">
-        {unique.map(item => <ProductCard {...item} />)}
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="guides">
-    <div class="container">
-      <h2 class="section-title">Gift Guides</h2>
-      <p class="section-sub">Thoughtful collections for every kind of protein user.</p>
-      <div class="grid">
-        <div class="card"><div class="card-body"><div class="tag">Guide</div><h3>For the Bodybuilder</h3><p class="note">Big tubs, creatine, mass gainers, and recovery essentials.</p><a class="btn" href="#">View Guide</a></div></div>
-        <div class="card"><div class="card-body"><div class="tag">Guide</div><h3>For Her</h3><p class="note">Clean formulas, collagen, fun snacks, and aesthetic packaging.</p><a class="btn" href="#">View Guide</a></div></div>
-        <div class="card"><div class="card-body"><div class="tag">Guide</div><h3>Stocking Stuffers</h3><p class="note">Protein chips, bars, and small unique treats under $25.</p><a class="btn" href="#">View Guide</a></div></div>
-        <div class="card"><div class="card-body"><div class="tag">Guide</div><h3>Vegan & Plant-Based</h3><p class="note">Orgain, plant chips, and clean protein options.</p><a class="btn" href="#">View Guide</a></div></div>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="container">
-      <div class="logo" style="margin-bottom:12px;">Protein<span>Gifts</span></div>
-      <p>Curated protein gifts. Prices and availability from Amazon — always check the listing.</p>
-      <p class="disclosure">As an Amazon Associate we earn from qualifying purchases. This site is a participant in the Amazon Services LLC Associates Program.</p>
-      <p style="margin-top:20px;">© 2026 ProteinGifts.com</p>
-    </div>
-  </footer>
+    <GiftTable />
+  </div>
+  <GiftFinder />
+  <Spotlight />
+  <BundleList
+    bundles={bundles}
+    heading="Three kits, with the receipt"
+    intro="Stocking, starter, splurge. Each line is a product on this desk, not a made-up bundle SKU."
+  />
+  <GuideIndex />
+  <MethodologyStrip />
 </Base>
-
-<style>
-  header { position: sticky; top: 0; z-index: 100; background: rgba(15,15,15,0.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
-  nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
-  .logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; }
-  .logo span { color: var(--gold); }
-  nav ul { display: flex; gap: 32px; list-style: none; }
-  nav a { font-size: 0.9rem; font-weight: 500; color: var(--muted); }
-  nav a:hover { color: var(--gold); }
-  .hero { padding: 100px 0 80px; text-align: center; background: radial-gradient(ellipse at top, #1f1a14 0%, var(--bg) 70%); }
-  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 6vw, 4.5rem); font-weight: 500; line-height: 1.1; margin-bottom: 16px; }
-  .hero h1 span { color: var(--gold); }
-  .hero p { font-size: 1.2rem; color: var(--muted); max-width: 560px; margin: 0 auto 40px; }
-  .budgets { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-  .budget-pill { background: var(--bg-soft); border: 1px solid var(--border); padding: 10px 20px; border-radius: 999px; font-size: 0.9rem; font-weight: 500; }
-  .budget-pill.active, .budget-pill:hover { background: var(--gold); color: #111; border-color: var(--gold); }
-  .section { padding: 80px 0; }
-  .section-title { font-family: 'Playfair Display', serif; font-size: 2.4rem; margin-bottom: 12px; text-align: center; }
-  .section-sub { text-align: center; color: var(--muted); margin-bottom: 48px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
-  .unique { background: #161410; }
-  footer { border-top: 1px solid var(--border); padding: 40px 0; text-align: center; color: var(--muted); font-size: 0.85rem; }
-  .disclosure { margin-top: 16px; max-width: 700px; margin-left: auto; margin-right: auto; }
-  @media (max-width: 768px) { nav ul { display: none; } .hero { padding: 60px 0 40px; } }
-</style>

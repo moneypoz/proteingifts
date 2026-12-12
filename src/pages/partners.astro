@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { breadcrumb, graph } from '../lib/schema';
+
+const description = 'Brand deals, sampler features, and sponsorship inquiries for Protein Gifts. What a paid placement can and cannot buy.';
+const jsonLd = graph(breadcrumb([
+  { name: 'Home', path: '/' },
+  { name: 'Partners', path: '/partners' },
+]));
+---
+<Base title="Partners and Brand Deals | Protein Gifts" description={description} jsonLd={jsonLd}>
+  <PageIntro
+    kicker="The desk"
+    title="Partners"
+    deck="Brand deals, sampler features, and the things a sponsorship cannot buy."
+    crumbs={[{ name: 'Home', path: '/' }, { name: 'Partners', path: '/partners' }]}
+  />
+  <div class="container"><div class="prose">
+    <p>As of December 2026, nothing on this site is a paid placement. Amazon Associates links are the commercial relationship that is live. Direct brand buttons are slots for a program, not a program we are pretending already exists.</p>
+    <h2>What you can buy</h2>
+    <p>A labeled sponsored row, a sampler feature, or inclusion in a bundle. A sampler means we add the product with a real price check, a serving count we can defend, two or three pros, and at least one con. The row says sponsored. It does not leap to the top of a cost-per-100g sort.</p>
+    <h2>What you cannot buy</h2>
+    <p>A deleted con. A certification we have not seen. A price range that hides an ugly number. A review written from a script we did not taste or did not check against the label. Collagen described as a whey replacement. A 24-count chip club pack described as a stocking stuffer.</p>
+    <h2>Write</h2>
+    <p>Send the product, the ASIN or the direct URL, the current price, and whether you want a sampler, a bundle slot, or a sponsored row. <a href="mailto:partners@proteingifts.com">partners@proteingifts.com</a>.</p>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,25 @@
+---
+import { getProduct } from '../lib/catalog';
+import { costPer100gProtein, formatMoney, formatPer100, totalProteinG } from '../lib/pricing';
+
+const product = getProduct('on-gold-standard-5lb');
+const total = totalProteinG(product);
+const cost = costPer100gProtein(product);
+---
+<section class="band" id="method">
+  <div class="container method">
+    <div>
+      <p class="kicker">How we pick</p>
+      <h2>Price, then whether they will use it.</h2>
+      <p>Giftability is a judgment. The protein math is not. We do not print star ratings in place of a price, and we do not hide a tub behind a range.</p>
+      <p><a class="btn-quiet" href="/how-we-pick">The full scoring notes</a></p>
+    </div>
+    <p class="formula">
+      cost / 100g = price ÷ (grams × servings) × 100
+      <br /><br />
+      {product.brand}, {product.servings} × {product.proteinPerServingG}g = {total.toLocaleString('en-US')}g
+      <br />
+      {formatMoney(product.referencePrice)} ÷ {total.toLocaleString('en-US')} × 100 = {formatPer100(cost)}
+    </p>
+  </div>
+</section>

@@ -1,0 +1,52 @@
+---
+import AffiliateLink from './AffiliateLink.astro';
+import ProductVisual from './ProductVisual.astro';
+import type { Product } from '../data/products';
+import { categoryLabel, finderType } from '../lib/catalog';
+import { costPer100gProtein, formatMoney, formatPer100, priceCaption } from '../lib/pricing';
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const cost = costPer100gProtein(product);
+---
+<article
+  class="row"
+  id={product.slug}
+  data-product
+  data-name={product.name}
+  data-budget={product.budgetTier}
+  data-type={finderType(product.category)}
+  data-recipients={product.recipients.join(' ')}
+  data-price={product.referencePrice}
+  data-cost={cost ?? ''}
+  data-protein={product.proteinPerServingG}
+>
+  <ProductVisual product={product} />
+  <div>
+    <div class="badge-row">
+      <span class="badge">{categoryLabel[product.category]}</span>
+      {product.verifiedAsin && <span class="badge">{product.asin}</span>}
+      {product.certifications.map((cert) => <span class="badge-key">{cert}</span>)}
+      {!product.priceChecked && <span class="badge">Planning price</span>}
+      {product.category === 'collagen' && <span class="badge">Collagen grams</span>}
+    </div>
+    <p class="muted" style="margin:0">{product.brand}</p>
+    <h3>{product.name}</h3>
+    <p>{product.editorialNote}</p>
+    <p class="fine"><strong>Best for:</strong> {product.bestFor}</p>
+    {product.priceNote && <p class="fine">{product.priceNote}</p>}
+    <div class="actions">
+      <AffiliateLink product={product} />
+      <AffiliateLink product={product} merchant="brand" variant="quiet" />
+    </div>
+  </div>
+  <div class="row-side">
+    <div class="price">{formatMoney(product.referencePrice)}{product.priceChecked ? '' : '†'}</div>
+    <div class="mono">{product.proteinPerServingG > 0 ? `${product.proteinPerServingG}g · ${product.servings} srv` : 'No protein'}</div>
+    <div class="mono">{formatPer100(cost)}</div>
+    <p class="fine">{priceCaption(product)}</p>
+  </div>
+</article>

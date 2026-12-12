@@ -1,0 +1,108 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import DisclosureNote from '../../components/DisclosureNote.astro';
+import ComparisonTable from '../../components/ComparisonTable.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import { guides, type GuidePage } from '../../data/guides';
+import { getProduct } from '../../lib/catalog';
+import { breadcrumb, faqPage, graph, itemList } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return guides.map((guide) => ({
+    params: { slug: guide.slug },
+    props: { guide },
+  }));
+}
+
+interface Props {
+  guide: GuidePage;
+}
+
+const { guide } = Astro.props;
+const picks = guide.productSlugs.map((slug) => getProduct(slug));
+const others = guides.filter((entry) => entry.slug !== guide.slug);
+const jsonLd = graph(
+  breadcrumb([
+    { name: 'Home', path: '/' },
+    { name: 'Guides', path: '/#guides' },
+    { name: guide.title, path: guide.path },
+  ]),
+  itemList(
+    guide.title,
+    picks.map((pick) => ({ name: `${pick.brand} ${pick.name}`, slug: pick.slug })),
+    guide.path,
+  ),
+  faqPage(guide.faqs),
+);
+---
+<Base title={`${guide.metaTitle} | Protein Gifts`} description={guide.description} jsonLd={jsonLd}>
+  <PageIntro
+    kicker={guide.kicker}
+    title={guide.title}
+    deck={guide.deck}
+    crumbs={[
+      { name: 'Home', path: '/' },
+      { name: 'Guides', path: '/#guides' },
+      { name: guide.title, path: guide.path },
+    ]}
+  />
+  <div class="container">
+    <div class="prose">
+      {guide.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      <DisclosureNote />
+    </div>
+    <h2>Quick picks</h2>
+    <ComparisonTable
+      products={picks}
+      caption="Order is the gift order for this brief, not a sort by cheapest protein. A dagger is a planning price."
+    />
+    {picks.map((product) => (
+      <article class="pick" id={product.slug}>
+        <p class="kicker">{product.brand}</p>
+        <h3>{product.name}</h3>
+        <p>{product.editorialNote}</p>
+        <div class="proscons">
+          <div>
+            <h3>Pros</h3>
+            <ul>{product.pros.map((item) => <li>{item}</li>)}</ul>
+          </div>
+          <div>
+            <h3>Cons</h3>
+            <ul>{product.cons.map((item) => <li>{item}</li>)}</ul>
+          </div>
+        </div>
+        <p class="fine"><strong>Best for:</strong> {product.bestFor}</p>
+        <div class="actions">
+          <AffiliateLink product={product} />
+          <AffiliateLink product={product} merchant="brand" variant="quiet" />
+        </div>
+      </article>
+    ))}
+    <h2>Gift tips</h2>
+    <div class="tips">
+      {guide.tips.map((tip) => (
+        <article>
+          <h3>{tip.title}</h3>
+          <p>{tip.body}</p>
+        </article>
+      ))}
+    </div>
+    <h2>Questions</h2>
+    <div class="faq">
+      {guide.faqs.map((faq) => (
+        <details>
+          <summary>{faq.q}</summary>
+          <p>{faq.a}</p>
+        </details>
+      ))}
+    </div>
+    <nav class="cross" aria-label="Related">
+      {others.map((entry) => <a href={entry.path}>{entry.title}</a>)}
+      <a href="/under-25">Under $25</a>
+      <a href="/under-50">Under $50</a>
+      <a href="/under-100">Under $100</a>
+      <a href="/100-plus">$100+</a>
+    </nav>
+  </div>
+</Base>

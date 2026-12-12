@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+
+const description = 'That page is not on the Protein Gifts desk.';
+---
+<Base title="Page not found | Protein Gifts" description={description} noindex={true}>
+  <header class="page-intro">
+    <div class="container">
+      <p class="kicker">404</p>
+      <h1>This page is not on the desk.</h1>
+      <p class="deck">The link is wrong, or the gift moved. The catalog is still on the homepage.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="/">Back to the gifts</a>
+        <a class="btn-quiet" href="/under-25">Under $25</a>
+        <a class="btn-quiet" href="/guides/stocking-stuffers">Stocking stuffers</a>
+        <a class="btn-quiet" href="/how-we-pick">How we pick</a>
+      </div>
+    </div>
+  </header>
+</Base>

@@ -1,22 +1,28 @@
-# ProteinGifts.com (Astro)
+# Protein Gifts
 
-Premium protein gift affiliate site built with Astro.
+Editorial protein gift site. Astro 5, static output, deployed on Cloudflare Pages.
 
-## Deploy to Cloudflare Pages
-1. Push this folder to your GitHub repo that is already connected to Cloudflare Pages.
-2. Cloudflare will auto-build and deploy (build command: `npm run build`, output: `dist`).
-3. Point proteingifts.com to the Cloudflare project.
+## Scripts
 
-## Local development
 ```bash
 npm install
 npm run dev
+npm run build
 ```
 
-## Structure
-- `src/pages/index.astro` — Homepage
-- `src/components/ProductCard.astro` — Reusable product card
-- `src/layouts/Base.astro` — Base layout
-- Product data is currently inline in the homepage (easy to move to content collections later)
+Build output is `dist/`. The build also writes `sitemap-index.xml`, copies `robots.txt`, and emits `404.html`.
 
-Ready for expansion (budget pages, gift guides, content collections, real affiliate links).
+## Environment
+
+| Variable | Purpose |
+| --- | --- |
+| `PUBLIC_AMAZON_TAG` | Amazon Associates tag. Defaults to `proteingifts-20`. |
+| `PUBLIC_GA4_ID` | Optional GA4 measurement ID (`G-…`). Omit to ship with no analytics script. Outbound affiliate clicks fire an `affiliate_click` event when GA4 is present. |
+
+Set them in the host’s build environment. Do not commit real tags that differ from the default if they are meant to stay private; both values are public in the built HTML by design (`PUBLIC_` prefix).
+
+## Catalog
+
+Product rows live in `src/data/products.ts`. Bundles are in `src/data/bundles.ts`. `costPer100gProtein()` in `src/lib/pricing.ts` is the only cost math. Amazon URLs are built in `src/lib/affiliate.ts`.
+
+A dagger next to a price means a planning figure, not a listing we confirmed that day.
