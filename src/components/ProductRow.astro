@@ -1,9 +1,10 @@
 ---
 import AffiliateLink from './AffiliateLink.astro';
 import ProductPhoto from './ProductPhoto.astro';
+import { amazonAttrs } from '../lib/affiliate';
 import type { Product } from '../data/products';
 import { categoryLabel, finderType } from '../lib/catalog';
-import { costPer100gProtein, formatMoney, priceCaption } from '../lib/pricing';
+import { budgetTierLabel, costPer100gProtein } from '../lib/pricing';
 
 interface Props {
   product: Product;
@@ -13,7 +14,7 @@ const { product } = Astro.props;
 const cost = costPer100gProtein(product);
 const tag = [categoryLabel[product.category], ...product.certifications].join(' · ');
 const proteinLine = product.proteinPerServingG > 0
-  ? `${product.proteinPerServingG}g ${product.category === 'collagen' ? 'collagen' : 'protein'}${cost != null ? ` · ${formatMoney(cost)}/100g` : ''}`
+  ? `${product.proteinPerServingG}g ${product.category === 'collagen' ? 'collagen' : 'protein'} · ${product.servings} servings`
   : 'Gear · pairs with any tub';
 ---
 <article
@@ -31,12 +32,12 @@ const proteinLine = product.proteinPerServingG > 0
   <ProductPhoto product={product} link />
   <div class="card-body">
     <p class="card-tag">{tag}</p>
-    <h3>{product.name}</h3>
+    <h3><a {...amazonAttrs(product)}>{product.name}</a></h3>
     <p class="card-brand">{product.brand}</p>
     <p class="card-note">{product.bestFor}</p>
     <div class="card-foot">
       <span class="card-protein">{proteinLine}</span>
-      <strong class="card-price">{formatMoney(product.referencePrice)}{product.priceChecked ? '' : '†'}</strong>
+      <span class="tier-chip">{budgetTierLabel(product.budgetTier)}</span>
     </div>
     <div class="card-cta">
       <AffiliateLink product={product} />
@@ -44,9 +45,6 @@ const proteinLine = product.proteinPerServingG > 0
     <details>
       <summary>Why we picked it</summary>
       <p>{product.editorialNote}</p>
-      {product.priceNote && <p>{product.priceNote}</p>}
-      <p class="fine">{priceCaption(product)}</p>
-      <AffiliateLink product={product} merchant="brand" variant="quiet" />
     </details>
   </div>
 </article>

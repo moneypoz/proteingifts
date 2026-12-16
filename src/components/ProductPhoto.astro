@@ -15,7 +15,7 @@ const alt = `${product.brand} ${product.name}`;
 const attrs = link ? amazonAttrs(product) : null;
 ---
 {attrs ? (
-  <a class:list={['photo', `photo-${size}`]} {...attrs} tabindex="-1" aria-label={`${alt} on Amazon`}>
+  <a class:list={['photo', `photo-${size}`]} {...attrs} aria-label={`${alt}, check price on Amazon`}>
     <img src={src} alt={alt} width="900" height="900" loading={eager ? 'eager' : 'lazy'} decoding="async" />
   </a>
 ) : (

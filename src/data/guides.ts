@@ -157,7 +157,7 @@ export const guides: GuidePage[] = [
       },
       {
         title: 'A shaker can be the stocking',
-        body: 'The Helimix is light and has no loose wire ball. The insulated Strada is the nicer object and sits on the $25 line. Neither one is food.',
+        body: 'The Helimix is light and has no loose wire ball. The insulated Strada is the nicer object and sits in the under-$25 tier. Neither one is food.',
       },
       {
         title: 'Do not force a tub into a sock',
@@ -179,7 +179,7 @@ export const guides: GuidePage[] = [
       },
       {
         q: 'What is honestly under $25?',
-        a: 'On our reference prices: Pop-Tarts Protein, the Helimix, and the insulated Strada. David’s sampler, Premier, and the Quest bar box sit just over the line. See the under-$25 page for the dated numbers.',
+        a: 'Pop-Tarts Protein, the Helimix, and the insulated Strada are the under-$25 picks. David’s sampler, Premier, and the Quest bar box sit on the next page.',
       },
     ],
     productSlugs: [
@@ -213,7 +213,7 @@ export const guides: GuidePage[] = [
       },
       {
         title: 'Momentous is for a tested athlete',
-        body: 'Buy the NSF bag when the sport tests them. Buy Orgain when the brief is organic, everyday, and not a $50 experiment.',
+        body: 'Buy the NSF bag when the sport tests them. Buy Orgain when the brief is organic and everyday.',
       },
       {
         title: 'Read “plant-based” on bars twice',

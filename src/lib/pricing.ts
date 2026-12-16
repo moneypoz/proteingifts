@@ -13,6 +13,19 @@ const RANK: Record<BudgetTier, number> = {
   '100-plus': 4,
 };
 
+export function budgetTierLabel(tier: BudgetTier): string {
+  switch (tier) {
+    case 'under-25':
+      return 'Under $25';
+    case 'under-50':
+      return 'Under $50';
+    case 'under-100':
+      return 'Under $100';
+    case '100-plus':
+      return '$100+';
+  }
+}
+
 export function budgetTierFor(price: number): BudgetTier {
   if (price < 25) return 'under-25';
   if (price < 50) return 'under-50';

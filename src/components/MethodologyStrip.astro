@@ -1,10 +1,9 @@
 ---
 import { getProduct } from '../lib/catalog';
-import { costPer100gProtein, formatMoney, formatPer100, totalProteinG } from '../lib/pricing';
+import { totalProteinG } from '../lib/pricing';
 
 const product = getProduct('on-gold-standard-5lb');
 const total = totalProteinG(product);
-const cost = costPer100gProtein(product);
 ---
 <section class="band" id="method">
   <div class="container method">
@@ -17,9 +16,9 @@ const cost = costPer100gProtein(product);
     <p class="formula">
       cost / 100g = price ÷ (grams × servings) × 100
       <br /><br />
-      {product.brand}, {product.servings} × {product.proteinPerServingG}g = {total.toLocaleString('en-US')}g
+      {product.brand}: {product.servings} × {product.proteinPerServingG}g = {total.toLocaleString('en-US')}g in the tub
       <br />
-      {formatMoney(product.referencePrice)} ÷ {total.toLocaleString('en-US')} × 100 = {formatPer100(cost)}
+      We sort with that math. We do not print a dollar figure next to the Amazon button.
     </p>
   </div>
 </section>

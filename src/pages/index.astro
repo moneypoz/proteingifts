@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import GiftTable from '../components/GiftTable.astro';
+import TopPicks from '../components/TopPicks.astro';
 import GiftFinder from '../components/GiftFinder.astro';
 import Spotlight from '../components/Spotlight.astro';
 import BundleList from '../components/BundleList.astro';
@@ -9,14 +10,14 @@ import MethodologyStrip from '../components/MethodologyStrip.astro';
 import { bundles } from '../data/bundles';
 import { websiteGraph } from '../lib/schema';
 
-const description = 'Independent protein gift picks for December 2026. One dated price per product, cost per 100 grams of protein, and a filter that works in the browser.';
+const description = 'Protein gifts for every budget. Tubs, bars, shakes, and gear, compared by protein and picked for gifting.';
 const title = 'Protein Gifts for Every Budget | ProteinGifts.com';
 ---
 <Base title={title} description={description} jsonLd={websiteGraph(description)}>
   <div class="container hero">
     <div class="hero-copy">
       <h1>Protein gifts for every budget</h1>
-      <p class="deck">Tubs, bars, shakes, and gear with one dated price each. Compared by protein per dollar, and by whether it gets finished.</p>
+      <p class="deck">Tubs, bars, shakes, and gear, compared by protein and picked for gifting.</p>
       <div class="budget-pills">
         <a href="/under-25">Under $25</a>
         <a href="/under-50">Under $50</a>
@@ -30,12 +31,13 @@ const title = 'Protein Gifts for Every Budget | ProteinGifts.com';
     </div>
     <GiftTable />
   </div>
+  <TopPicks />
   <GiftFinder />
   <Spotlight />
   <BundleList
     bundles={bundles}
     heading="Ready-made gift sets"
-    intro="Three kits. Every line is a real product, with the same reference price as the card."
+    intro="Three kits. Each line is a real product. The live price is on Amazon."
   />
   <GuideIndex />
   <MethodologyStrip />

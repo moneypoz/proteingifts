@@ -2,13 +2,12 @@
 import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
 import { getProduct } from '../lib/catalog';
-import { costPer100gProtein, formatMoney, formatPer100, totalProteinG } from '../lib/pricing';
+import { totalProteinG } from '../lib/pricing';
 import { breadcrumb, graph } from '../lib/schema';
 
 const product = getProduct('on-gold-standard-5lb');
 const total = totalProteinG(product);
-const cost = costPer100gProtein(product);
-const description = 'How Protein Gifts scores a present: the cost-per-100g-protein formula, what giftability means, and why a certification only appears when we will stand behind it.';
+const description = 'How Protein Gifts scores a present: protein per dollar, giftability, and why a certification only appears when we will stand behind it.';
 const jsonLd = graph(breadcrumb([
   { name: 'Home', path: '/' },
   { name: 'How we pick', path: '/how-we-pick' },
@@ -28,9 +27,8 @@ const jsonLd = graph(breadcrumb([
       cost / 100g = price ÷ (protein per serving × servings) × 100
     </p>
     <p>
-      Worked on {product.brand} {product.name}: {product.proteinPerServingG} grams times {product.servings} servings is {total.toLocaleString('en-US')} grams.
-      {formatMoney(product.referencePrice)} divided by that total, times 100, is {formatPer100(cost)}.
-      The same function renders every row, table, and bundle on the site. We do not type the result by hand.
+      Worked on {product.brand} {product.name}: {product.proteinPerServingG} grams times {product.servings} servings is {total.toLocaleString('en-US')} grams in the tub.
+      We use that total internally to sort. We do not print the dollar result next to an Amazon link, because a hand-entered price goes stale the same day.
     </p>
     <p>Accessories return a blank, not a zero. A shaker has no protein and we will not invent a denominator. Collagen uses collagen grams and is labeled that way. It is not ranked as if it were whey.</p>
 

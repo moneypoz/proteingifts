@@ -56,6 +56,6 @@ export function brandAttrs(product: Product): AffiliateAttrs | null {
   };
 }
 
-export function amazonLabel(product: Product): string {
-  return product.verifiedAsin ? 'View on Amazon' : 'Search on Amazon';
+export function amazonLabel(_product: Product): string {
+  return 'Check price on Amazon';
 }

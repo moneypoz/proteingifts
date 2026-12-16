@@ -7,7 +7,7 @@ import ProductRow from '../components/ProductRow.astro';
 import BundleList from '../components/BundleList.astro';
 import { budgetPages, type BudgetPage } from '../data/budgets';
 import { bundlesForBudget, productsForBudget } from '../lib/catalog';
-import { costPer100gProtein, formatMoney, formatPer100 } from '../lib/pricing';
+import { costPer100gProtein } from '../lib/pricing';
 import { breadcrumb, graph, itemList } from '../lib/schema';
 
 export function getStaticPaths() {
@@ -24,8 +24,7 @@ interface Props {
 const { page } = Astro.props;
 const items = productsForBudget(page.slug);
 const kits = bundlesForBudget(page.slug).map((math) => math.bundle);
-const lowest = [...items].sort((a, b) => a.referencePrice - b.referencePrice)[0];
-const best = items.find((item) => costPer100gProtein(item) != null);
+const withProtein = items.filter((item) => costPer100gProtein(item) != null).length;
 const others = budgetPages.filter((entry) => entry.slug !== page.slug);
 const guideFor: Record<string, { href: string; label: string }> = {
   'under-25': { href: '/guides/stocking-stuffers', label: 'Stocking stuffer guide' },
@@ -57,15 +56,14 @@ const jsonLd = graph(
     <div class="prose">
     <div class="stat-row">
       <div><strong>{items.length}</strong><span class="fine">Picks at this ceiling</span></div>
-      {lowest && <div><strong>{formatMoney(lowest.referencePrice)}</strong><span class="fine">Lowest reference, {lowest.brand}</span></div>}
-      {best && <div><strong>{formatPer100(costPer100gProtein(best))}</strong><span class="fine">Best protein value, {best.brand}</span></div>}
+      <div><strong>{withProtein}</strong><span class="fine">With a protein count</span></div>
     </div>
     {page.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
     <DisclosureNote />
     </div>
     <ComparisonTable
       products={items}
-      caption="Sorted by cost per 100g of protein. Collagen rows count collagen grams, not a complete muscle protein. Gear has no protein cost. A dagger is a planning price."
+      caption="Sorted internally by protein per dollar. The table shows a budget tier, not a live price. Collagen rows count collagen grams, not a complete muscle protein."
     />
     <div class="catalog">
       {items.map((product) => <ProductRow product={product} />)}
@@ -80,7 +78,7 @@ const jsonLd = graph(
     <BundleList
       bundles={kits}
       heading="Assembled on this budget"
-      intro="Bundle totals use the same reference prices as the rows above."
+      intro="Each item links to Amazon for the live price."
     />
   )}
 </Base>

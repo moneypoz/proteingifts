@@ -23,7 +23,7 @@ export const budgetPages: BudgetPage[] = [
     deck: 'Three things clear this line. One of them is not food. The famous tub does not.',
     paragraphs: [
       'A stocking budget and a protein budget stopped being the same number. The picks that still qualify are small on purpose: a pastry box, a finned shaker, and a stainless bottle sitting just under the cut. David’s six-bar sampler and Premier’s 12-pack are the near misses on the next page.',
-      'Cost per 100 grams will look ugly on a $7 box with 10 grams a pastry, and it will be blank on the shakers. That is the point of showing the math. If you want protein per dollar, leave this page.',
+      'A pastry box has fewer grams than a tub, and a shaker has none. The tier tells you the budget. The live price is on Amazon.',
     ],
   },
   {

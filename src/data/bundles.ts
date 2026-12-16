@@ -12,7 +12,7 @@ export const heroBundle: Bundle = {
   name: 'The unwrap',
   eyebrow: 'Featured',
   dek: 'A tub they recognize, a stainless shaker, and a candy-bar box. Click a piece.',
-  itemSlugs: ['on-gold-standard-5lb', 'strada-insulated', 'barebells-variety'],
+  itemSlugs: ['ninja-blast', 'on-gold-standard-5lb', 'strada-insulated'],
   footnote: 'The shaker is a planning price. The tub and the bar box were priced from public pages.',
 };
 

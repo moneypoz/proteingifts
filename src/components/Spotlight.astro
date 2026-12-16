@@ -2,13 +2,9 @@
 import AffiliateLink from './AffiliateLink.astro';
 import ProductPhoto from './ProductPhoto.astro';
 import { getProduct } from '../lib/catalog';
-import { costPer100gProtein, costPerServing, formatMoney, formatPer100, totalProteinG } from '../lib/pricing';
+import { budgetTierLabel, totalProteinG } from '../lib/pricing';
 
 const product = getProduct('on-gold-standard-5lb');
-const iso = getProduct('dymatize-iso100');
-const big = getProduct('on-gold-standard-10lb');
-const cost = costPer100gProtein(product);
-const perServing = costPerServing(product);
 ---
 <section class="band" id="editors-pick">
   <div class="container spot">
@@ -17,17 +13,14 @@ const perServing = costPerServing(product);
       <p class="kicker">Top pick</p>
       <h2>{product.brand} {product.name}</h2>
       <p>
-        The tub people recognize before they read the card. It is not the cheapest protein in the catalog.
-        {formatPer100(cost)} still beats {iso.brand} {iso.name} at {formatPer100(costPer100gProtein(iso))}.
-        The 10 lb size is {formatPer100(costPer100gProtein(big))} if they can store it and the listing is actually in stock.
+        The tub people recognize before they read the card. It is in the {budgetTierLabel(product.budgetTier)} tier.
+        Check the live price before you buy. The 10 lb size is the same shake with more servings, if they can store it.
       </p>
       <table class="macros">
         <tbody>
-          <tr><th scope="row">Reference price</th><td class="num">{formatMoney(product.referencePrice)}</td></tr>
+          <tr><th scope="row">Budget</th><td>{budgetTierLabel(product.budgetTier)}</td></tr>
           <tr><th scope="row">Protein</th><td class="num">{product.proteinPerServingG}g × {product.servings} servings</td></tr>
           <tr><th scope="row">In the tub</th><td class="num">{totalProteinG(product).toLocaleString('en-US')}g</td></tr>
-          <tr><th scope="row">Per serving</th><td class="num">{perServing == null ? '—' : formatMoney(perServing)}</td></tr>
-          <tr><th scope="row">Per 100g protein</th><td class="num">{formatPer100(cost)}</td></tr>
         </tbody>
       </table>
       <div class="proscons">

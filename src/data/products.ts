@@ -56,7 +56,7 @@ export const products: Product[] = [
       'Double Rich Chocolate is made without sucralose',
     ],
     cons: [
-      'A $100-plus gift in December 2026, not a casual add-on',
+      'It sits in the $100+ tier, not a casual add-on',
       'Foams and clumps if the bottle is warm or the liquid is short',
     ],
     bestFor: 'The person who wants the tub they will recognize in a photo',
@@ -159,7 +159,7 @@ export const products: Product[] = [
     ],
     bestFor: 'A lifter who counts carbs and will not be offended by a plain shake',
     editorialNote:
-      'Unflavored is the honest zero-carb tub. It tastes like almost nothing, which is the point and the risk. Do not buy it for someone who wants dessert. The vanilla giant size is a different product and was priced like a $100-plus gift when we looked.',
+      'Unflavored is the honest zero-carb tub. It tastes like almost nothing, which is the point and the risk. Do not buy it for someone who wants dessert. The vanilla giant size is a different, much larger listing.',
   },
   {
     slug: 'transparent-labs-whey',
@@ -415,7 +415,7 @@ export const products: Product[] = [
     ],
     bestFor: 'Someone who already tracks and wants the density, not the candy',
     editorialNote:
-      'The wrapper does the explaining: 28 grams, about 150 calories. It is drier than Barebells. This 6-pack misses a strict under-$25 stocking by a dollar and change, and the generic brand name on the ASIN is a real checkout risk.',
+      'The wrapper does the explaining: 28 grams, about 150 calories. It is drier than Barebells. This 6-pack misses the under-$25 stocking cut, and the generic brand name on the ASIN is a real checkout risk.',
     directBrandUrl: 'https://davidprotein.com/',
   },
   {
@@ -704,7 +704,7 @@ export const products: Product[] = [
     ],
     bestFor: 'Next to a tub, or alone if they already have one',
     editorialNote:
-      'This is the insulated stainless bottle. If the Amazon result is clear Tritan plastic, it is the wrong Strada. The gasket wants the top rack. At this planning price it scrapes under $25, which makes it the gear end of a stocking, not the snack.',
+      'This is the insulated stainless bottle. If the Amazon result is clear Tritan plastic, it is the wrong Strada. The gasket wants the top rack. It sits in the under-$25 tier, which makes it the gear end of a stocking, not the snack.',
     directBrandUrl: 'https://www.blenderbottle.com/',
   },
   {
