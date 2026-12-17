@@ -1,0 +1,18 @@
+---
+import type { Product } from '../data/products';
+import { amazonAttrs, amazonLabel, brandAttrs } from '../lib/affiliate';
+
+interface Props {
+  product: Product;
+  merchant?: 'amazon' | 'brand';
+  variant?: 'primary' | 'quiet';
+  label?: string;
+}
+
+const { product, merchant = 'amazon', variant = 'primary', label } = Astro.props;
+const attrs = merchant === 'brand' ? brandAttrs(product) : amazonAttrs(product);
+const text = label ?? (merchant === 'brand' ? 'Brand site' : amazonLabel(product));
+---
+{attrs && (
+  <a class={variant === 'primary' ? 'btn-primary' : 'btn-quiet'} {...attrs}>{text}</a>
+)}

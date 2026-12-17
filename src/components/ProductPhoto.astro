@@ -1,0 +1,25 @@
+---
+import type { Product } from '../data/products';
+import { amazonAttrs } from '../lib/affiliate';
+
+interface Props {
+  product: Product;
+  size?: 'sm' | 'md' | 'lg' | 'xl';
+  link?: boolean;
+  eager?: boolean;
+}
+
+const { product, size = 'md', link = false, eager = false } = Astro.props;
+const src = product.imageUrl ?? `/images/products/${product.slug}.webp`;
+const alt = `${product.brand} ${product.name}`;
+const attrs = link ? amazonAttrs(product) : null;
+---
+{attrs ? (
+  <a class:list={['photo', `photo-${size}`]} {...attrs} aria-label={`${alt}, check price`}>
+    <img src={src} alt={alt} width="900" height="900" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  </a>
+) : (
+  <div class:list={['photo', `photo-${size}`]}>
+    <img src={src} alt={alt} width="900" height="900" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  </div>
+)}

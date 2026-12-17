@@ -1,0 +1,57 @@
+---
+import AffiliateLink from './AffiliateLink.astro';
+import ProductPhoto from './ProductPhoto.astro';
+import type { Bundle } from '../data/bundles';
+import { bundleMath } from '../lib/catalog';
+import { budgetTierLabel } from '../lib/pricing';
+
+interface Props {
+  bundles: Bundle[];
+  heading?: string;
+  intro?: string;
+}
+
+const { bundles, heading = 'Three kits, with the receipt', intro } = Astro.props;
+---
+<section class="band" id="bundles">
+  <div class="container">
+    <p class="kicker">Assembled gifts</p>
+    <h2>{heading}</h2>
+    {intro && <p class="deck">{intro}</p>}
+    <div class="bundle-list">
+      {bundles.map((bundle) => {
+        const math = bundleMath(bundle);
+        return (
+          <article class:list={['bundle', { 'bundle-accent': bundle.slug === 'performance-splurge' }]} id={bundle.slug}>
+            <div>
+              <div class="bundle-photos">
+                {math.items.map((item) => <ProductPhoto product={item} size="sm" link />)}
+              </div>
+              <p class="kicker">{bundle.eyebrow}</p>
+              <h3>{bundle.name}</h3>
+              <p>{bundle.dek}</p>
+              <p class="fine">{bundle.footnote}</p>
+            </div>
+            <table class="receipt">
+              <tbody>
+                {math.items.map((item) => (
+                  <tr>
+                    <th scope="row">
+                      {item.brand}
+                      <div class="fine">{item.name}</div>
+                      <AffiliateLink product={item} variant="quiet" />
+                    </th>
+                    <td><span class="tier-chip">{budgetTierLabel(item.budgetTier)}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+              <tfoot>
+                <tr><th scope="row">Protein</th><td class="num">{math.protein ? `${math.protein.toLocaleString('en-US')}g` : '—'}</td></tr>
+              </tfoot>
+            </table>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>

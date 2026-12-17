@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { breadcrumb, graph } from '../lib/schema';
+
+const description = 'Affiliate disclosure for Protein Gifts, including how reference prices and brand-site links work.';
+const jsonLd = graph(breadcrumb([
+  { name: 'Home', path: '/' },
+  { name: 'Disclosure', path: '/disclosure' },
+]));
+---
+<Base title="Affiliate Disclosure | Protein Gifts" description={description} jsonLd={jsonLd}>
+  <PageIntro
+    kicker="Disclosure"
+    title="Disclosure"
+    deck="We earn money from some of the links. The prices are snapshots. This is not nutrition advice."
+    crumbs={[{ name: 'Home', path: '/' }, { name: 'Disclosure', path: '/disclosure' }]}
+  />
+  <div class="container"><div class="prose">
+    <h2>Affiliate links</h2>
+    <p>As an Amazon Associate I earn from qualifying purchases.</p>
+    <p>Store links use <code>rel="nofollow sponsored"</code> and open in a new tab. When we have verified a product listing, the link goes to that product page with our tag. When we have not, the button runs a search with the same tag. A search is not a promise that the first result is the exact pack we described.</p>
+
+    <h2>Brand sites</h2>
+    <p>Some rows include a button to the maker’s site. That button is a paid affiliate link only when the URL contains an affiliate parameter. Until a brand program is added, those buttons are ordinary outbound links and we do not describe them as commission links. The default affiliate tag is <code>proteingifts-20</code>.</p>
+
+    <h2>Prices</h2>
+    <p>Reference prices are a single number as of a specific date. They are not offers, not a range, and not a guarantee of what is in the cart tonight. Planning prices are labeled. Checked prices came from public product pages or price trackers and can still be wrong by the afternoon.</p>
+
+    <h2>Not advice</h2>
+    <p>Nothing here is medical, dietary, or training advice. Protein needs are individual. Certifications are described only where we are willing to name them, and a missing badge means we are not claiming one.</p>
+
+    <h2>Editorial and ads</h2>
+    <p>As of December 2026 this site has no paid placements. If that changes, a sponsored row will be labeled sponsored and will not be quietly sorted to the top of a value table. The cons on a product we were paid to mention would stay.</p>
+    <p>Questions: <a href="mailto:partners@proteingifts.com">partners@proteingifts.com</a>.</p>
+    </div>
+  </div>
+</Base>

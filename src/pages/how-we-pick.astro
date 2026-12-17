@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { getProduct } from '../lib/catalog';
+import { totalProteinG } from '../lib/pricing';
+import { breadcrumb, graph } from '../lib/schema';
+
+const product = getProduct('on-gold-standard-5lb');
+const total = totalProteinG(product);
+const description = 'How Protein Gifts scores a present: protein per dollar, giftability, and why a certification only appears when we will stand behind it.';
+const jsonLd = graph(breadcrumb([
+  { name: 'Home', path: '/' },
+  { name: 'How we pick', path: '/how-we-pick' },
+]));
+---
+<Base title="How We Pick Protein Gifts | Protein Gifts" description={description} jsonLd={jsonLd}>
+  <PageIntro
+    kicker="Method"
+    title="How we pick"
+    deck="Two questions. What does 100 grams of protein cost, and will they use it more than once."
+    crumbs={[{ name: 'Home', path: '/' }, { name: 'How we pick', path: '/how-we-pick' }]}
+  />
+  <div class="container"><div class="prose">
+    <h2>The formula</h2>
+    <p>Cost per 100 grams of protein is the reference price divided by total protein in the package, times 100.</p>
+    <p class="formula">
+      cost / 100g = price ÷ (protein per serving × servings) × 100
+    </p>
+    <p>
+      Worked on {product.brand} {product.name}: {product.proteinPerServingG} grams times {product.servings} servings is {total.toLocaleString('en-US')} grams in the tub.
+      We use that total internally to sort. We do not print the dollar result next to a store link, because a hand-entered price goes stale the same day.
+    </p>
+    <p>Accessories return a blank, not a zero. A shaker has no protein and we will not invent a denominator. Collagen uses collagen grams and is labeled that way. It is not ranked as if it were whey.</p>
+
+    <h2>Giftability</h2>
+    <p>The math does not know if a tub fits in a stocking or if unflavored isolate is a rude surprise. That judgment is the editorial note: mix, texture, size, and who it is actually for. A product can win the cost column and still be a bad gift. The 10 lb Gold Standard is the example we keep coming back to.</p>
+
+    <h2>What we will print as a certification</h2>
+    <p>NSF Certified for Sport and USDA Organic appear only on products where that is the product’s actual claim and we are willing to say it. “Banned substance tested,” in a brand’s own sentence, is not the same badge. Informed-Choice and Informed-Sport are left off unless we are looking at that certificate. An empty badge row is a position, not an omission we forgot.</p>
+
+    <h2>Prices</h2>
+    <p>Every price is one number and a date. Checked prices were seen on a public listing or a price tracker on the date in the caption. Planning prices are marked with a dagger and the words “planning price.” We do not publish ranges. Live carts move the same day, which is why every caption says to check the listing.</p>
+
+    <h2>Affiliate links do not get a vote</h2>
+    <p>Store links use our affiliate tag. A direct brand button is a commission link only when its URL already carries an affiliate parameter. Kitchen gear pays a higher category commission rate than a tub of whey. That is not a reason to recommend a blender over a protein they will drink. The cons stay on the page either way.</p>
+
+    <h2>What we will not do</h2>
+    <p>We will not sort by star rating, invent a 10-point “gift score,” or call a club pack a stocking stuffer because the word converts. If a listing’s title and spec table disagree, we say which number we used.</p>
+    <p><a class="btn-quiet" href="/disclosure">Read the disclosure</a></p>
+    </div>
+  </div>
+</Base>

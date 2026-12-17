@@ -1,0 +1,81 @@
+---
+// Curated hero "gift shelf": real brand packshots on two gold-lit shelves.
+// Every product links to Amazon with the site tag. No prices shown.
+const tag = 'proteingifts-20';
+const href = (asin: string) => `https://www.amazon.com/dp/${asin}?tag=${tag}`;
+
+type Item = {
+  slug: string;
+  brand: string;
+  name: string;
+  asin: string;
+  kind: 'Best seller' | 'Unusual find';
+  w: number;
+  h: number;
+};
+
+const topShelf: Item[] = [
+  { slug: 'barebells-classics-variety', brand: 'Barebells', name: 'Variety pack', asin: 'B09PYB4MQS', kind: 'Best seller', w: 720, h: 900 },
+  { slug: 'quest-cookie-dough-bars', brand: 'Quest', name: 'Cookie Dough bars', asin: 'B00DLDH1N2', kind: 'Best seller', w: 899, h: 581 },
+  { slug: 'core-power-elite', brand: 'Core Power', name: 'Elite 42g shake', asin: 'B01DDIRDZA', kind: 'Best seller', w: 330, h: 900 },
+  { slug: 'built-puff-brownie-batter', brand: 'Built', name: 'Puff Brownie Batter', asin: 'B0BFPFBGGC', kind: 'Best seller', w: 897, h: 542 },
+  { slug: 'quest-chips-variety', brand: 'Quest', name: 'Protein Chips variety', asin: 'B09WCWK8LM', kind: 'Best seller', w: 875, h: 520 },
+];
+
+const bottomShelf: Item[] = [
+  { slug: 'righteous-felon-sampler', brand: 'Righteous Felon', name: 'Jerky gift sampler', asin: 'B07FV2WTSH', kind: 'Unusual find', w: 900, h: 900 },
+  { slug: 'david-variety', brand: 'David', name: 'Gold bar variety', asin: 'B0DP5JZ8RT', kind: 'Unusual find', w: 671, h: 900 },
+  { slug: 'trubar-founder-favorites', brand: 'Trubar', name: 'Founder Favorites', asin: 'B0FVHBKW6N', kind: 'Unusual find', w: 900, h: 805 },
+];
+
+const tiers = [
+  { label: 'Best sellers', items: topShelf, cols: 5 },
+  { label: 'Unusual finds', items: bottomShelf, cols: 3 },
+];
+---
+<div class="gshelf" aria-label="Gift shelf of protein gifts">
+  <div class="gshelf-case">
+    <div class="gshelf-head">
+      <span class="gshelf-title">The gift shelf</span>
+      <span class="gshelf-note">Best sellers + unusual finds</span>
+    </div>
+    {tiers.map((tier) => (
+      <div class:list={["gshelf-tier", "gshelf-cols-" + tier.cols]}>
+        <p class="gshelf-tier-label">{tier.label}</p>
+        <ul class="gshelf-row">
+          {tier.items.map((item) => (
+            <li class:list={['gshelf-item', `gshelf-${item.slug}`]}>
+              <a
+                href={href(item.asin)}
+                rel="nofollow sponsored noopener noreferrer"
+                target="_blank"
+                data-affiliate-product={item.slug}
+                data-affiliate-merchant="amazon"
+                aria-label={`${item.brand} ${item.name}, check price`}
+              >
+                <span class="gshelf-pic">
+                  <img
+                    src={`/images/products/hero-shelf/${item.slug}.webp`}
+                    alt={`${item.brand} ${item.name}`}
+                    width={item.w}
+                    height={item.h}
+                    loading="eager"
+                    decoding="async"
+                  />
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div class="gshelf-board" aria-hidden="true">
+          {tier.items.map((item) => (
+            <span class="gshelf-cap">
+              <span class="gshelf-brand">{item.brand}</span>
+              <span class="gshelf-name">{item.name}</span>
+            </span>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</div>

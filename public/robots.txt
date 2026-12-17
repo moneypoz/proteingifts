@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://proteingifts.com/sitemap-index.xml

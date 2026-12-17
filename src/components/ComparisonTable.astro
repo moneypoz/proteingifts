@@ -1,0 +1,50 @@
+---
+import AffiliateLink from './AffiliateLink.astro';
+import ProductPhoto from './ProductPhoto.astro';
+import { amazonAttrs } from '../lib/affiliate';
+import type { Product } from '../data/products';
+import { categoryLabel } from '../lib/catalog';
+import { budgetTierLabel } from '../lib/pricing';
+
+interface Props {
+  products: Product[];
+  caption: string;
+}
+
+const { products, caption } = Astro.props;
+---
+<div class="table-scroll">
+  <table class="data">
+    <caption class="fine" style="caption-side:bottom;text-align:left;padding:0.7rem 0">{caption}</caption>
+    <thead>
+      <tr>
+        <th scope="col">Pick</th>
+        <th scope="col">Protein</th>
+        <th scope="col">Servings</th>
+        <th scope="col">Budget</th>
+        <th scope="col">Best for</th>
+        <th scope="col">Link</th>
+      </tr>
+    </thead>
+    <tbody>
+      {products.map((product) => (
+        <tr id={`${product.slug}-row`}>
+          <th scope="row">
+            <div class="pick-cell">
+              <ProductPhoto product={product} size="sm" link />
+              <div>
+                <a {...amazonAttrs(product)}>{product.name}</a>
+                <div class="fine">{product.brand} · {categoryLabel[product.category]}</div>
+              </div>
+            </div>
+          </th>
+          <td class="num">{product.proteinPerServingG ? `${product.proteinPerServingG}g` : '—'}</td>
+          <td class="num">{product.servings || '—'}</td>
+          <td><span class="tier-chip">{budgetTierLabel(product.budgetTier)}</span></td>
+          <td>{product.bestFor}</td>
+          <td><AffiliateLink product={product} variant="quiet" /></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

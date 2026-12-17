@@ -1,0 +1,33 @@
+---
+import AffiliateLink from './AffiliateLink.astro';
+import ProductPhoto from './ProductPhoto.astro';
+import { getProduct } from '../lib/catalog';
+import { budgetTierLabel } from '../lib/pricing';
+
+const picks = [
+  { label: 'Best overall gift', slug: 'ninja-blast' },
+  { label: 'Best under $50', slug: 'premier-protein-12' },
+  { label: 'Best splurge', slug: 'on-gold-standard-5lb' },
+];
+---
+<section class="band top-picks" id="top-picks">
+  <div class="container">
+    <p class="kicker">Start here</p>
+    <h2>Top 3 picks</h2>
+    <div class="top-grid">
+      {picks.map((pick) => {
+        const product = getProduct(pick.slug);
+        return (
+          <article class="top-card">
+            <ProductPhoto product={product} size="lg" link eager />
+            <p class="kicker">{pick.label}</p>
+            <h3>{product.brand}</h3>
+            <p>{product.bestFor}</p>
+            <p class="tier-chip">{budgetTierLabel(product.budgetTier)}</p>
+            <AffiliateLink product={product} />
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>

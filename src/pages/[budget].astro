@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import DisclosureNote from '../components/DisclosureNote.astro';
+import ComparisonTable from '../components/ComparisonTable.astro';
+import ProductRow from '../components/ProductRow.astro';
+import BundleList from '../components/BundleList.astro';
+import { budgetPages, type BudgetPage } from '../data/budgets';
+import { bundlesForBudget, productsForBudget } from '../lib/catalog';
+import { costPer100gProtein } from '../lib/pricing';
+import { breadcrumb, graph, itemList } from '../lib/schema';
+
+export function getStaticPaths() {
+  return budgetPages.map((page) => ({
+    params: { budget: page.slug },
+    props: { page },
+  }));
+}
+
+interface Props {
+  page: BudgetPage;
+}
+
+const { page } = Astro.props;
+const items = productsForBudget(page.slug);
+const kits = bundlesForBudget(page.slug).map((math) => math.bundle);
+const withProtein = items.filter((item) => costPer100gProtein(item) != null).length;
+const others = budgetPages.filter((entry) => entry.slug !== page.slug);
+const guideFor: Record<string, { href: string; label: string }> = {
+  'under-25': { href: '/guides/stocking-stuffers', label: 'Stocking stuffer guide' },
+  'under-50': { href: '/guides/for-her', label: 'For her' },
+  'under-100': { href: '/guides/vegan', label: 'Vegan guide' },
+  '100-plus': { href: '/guides/for-the-bodybuilder', label: 'Bodybuilder guide' },
+};
+
+const jsonLd = graph(
+  breadcrumb([
+    { name: 'Home', path: '/' },
+    { name: page.title, path: page.path },
+  ]),
+  itemList(
+    page.title,
+    items.map((item) => ({ name: `${item.brand} ${item.name}`, slug: item.slug })),
+    page.path,
+  ),
+);
+---
+<Base title={`${page.metaTitle} | Protein Gifts`} description={page.description} jsonLd={jsonLd}>
+  <PageIntro
+    kicker={page.kicker}
+    title={page.title}
+    deck={page.deck}
+    crumbs={[{ name: 'Home', path: '/' }, { name: page.title, path: page.path }]}
+  />
+  <div class="container">
+    <div class="prose">
+    <div class="stat-row">
+      <div><strong>{items.length}</strong><span class="fine">Picks at this ceiling</span></div>
+      <div><strong>{withProtein}</strong><span class="fine">With a protein count</span></div>
+    </div>
+    {page.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    <DisclosureNote />
+    </div>
+    <ComparisonTable
+      products={items}
+      caption="Sorted internally by protein per dollar. The table shows a budget tier, not a live price. Collagen rows count collagen grams, not a complete muscle protein."
+    />
+    <div class="catalog">
+      {items.map((product) => <ProductRow product={product} />)}
+    </div>
+    <nav class="cross" aria-label="Related">
+      {others.map((entry) => <a href={entry.path}>{entry.title}</a>)}
+      <a href={guideFor[page.slug].href}>{guideFor[page.slug].label}</a>
+      <a href="/how-we-pick">How the math works</a>
+    </nav>
+  </div>
+  {kits.length > 0 && (
+    <BundleList
+      bundles={kits}
+      heading="Assembled on this budget"
+      intro="Each item links to its listing for the live price."
+    />
+  )}
+</Base>

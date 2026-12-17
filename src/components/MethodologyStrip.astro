@@ -1,0 +1,24 @@
+---
+import { getProduct } from '../lib/catalog';
+import { totalProteinG } from '../lib/pricing';
+
+const product = getProduct('on-gold-standard-5lb');
+const total = totalProteinG(product);
+---
+<section class="band" id="method">
+  <div class="container method">
+    <div>
+      <p class="kicker">How we pick</p>
+      <h2>One number. No price ranges.</h2>
+      <p>A gift is worth it if they will use it, and if you can see what 100 grams of protein costs. Star ratings do not replace that.</p>
+      <p><a class="btn-quiet" href="/how-we-pick">How we score</a></p>
+    </div>
+    <p class="formula">
+      cost / 100g = price ÷ (grams × servings) × 100
+      <br /><br />
+      {product.brand}: {product.servings} × {product.proteinPerServingG}g = {total.toLocaleString('en-US')}g in the tub
+      <br />
+      We sort with that math. We do not print a dollar figure next to the price button.
+    </p>
+  </div>
+</section>

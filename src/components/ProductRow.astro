@@ -1,0 +1,50 @@
+---
+import AffiliateLink from './AffiliateLink.astro';
+import ProductPhoto from './ProductPhoto.astro';
+import { amazonAttrs } from '../lib/affiliate';
+import type { Product } from '../data/products';
+import { categoryLabel, finderType } from '../lib/catalog';
+import { budgetTierLabel, costPer100gProtein } from '../lib/pricing';
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const cost = costPer100gProtein(product);
+const tag = [categoryLabel[product.category], ...product.certifications].join(' · ');
+const proteinLine = product.proteinPerServingG > 0
+  ? `${product.proteinPerServingG}g ${product.category === 'collagen' ? 'collagen' : 'protein'} · ${product.servings} servings`
+  : 'Gear · pairs with any tub';
+---
+<article
+  class="row card"
+  id={product.slug}
+  data-product
+  data-name={product.name}
+  data-budget={product.budgetTier}
+  data-type={finderType(product.category)}
+  data-recipients={product.recipients.join(' ')}
+  data-price={product.referencePrice}
+  data-cost={cost ?? ''}
+  data-protein={product.proteinPerServingG}
+>
+  <ProductPhoto product={product} link />
+  <div class="card-body">
+    <p class="card-tag">{tag}</p>
+    <h3><a {...amazonAttrs(product)}>{product.name}</a></h3>
+    <p class="card-brand">{product.brand}</p>
+    <p class="card-note">{product.bestFor}</p>
+    <div class="card-foot">
+      <span class="card-protein">{proteinLine}</span>
+      <span class="tier-chip">{budgetTierLabel(product.budgetTier)}</span>
+    </div>
+    <div class="card-cta">
+      <AffiliateLink product={product} />
+    </div>
+    <details>
+      <summary>Why we picked it</summary>
+      <p>{product.editorialNote}</p>
+    </details>
+  </div>
+</article>

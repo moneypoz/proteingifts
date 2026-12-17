@@ -1,0 +1,43 @@
+---
+import AffiliateLink from './AffiliateLink.astro';
+import ProductPhoto from './ProductPhoto.astro';
+import { getProduct } from '../lib/catalog';
+import { budgetTierLabel, totalProteinG } from '../lib/pricing';
+
+const product = getProduct('on-gold-standard-5lb');
+---
+<section class="band" id="editors-pick">
+  <div class="container spot">
+    <ProductPhoto product={product} size="xl" link />
+    <div>
+      <p class="kicker">Top pick</p>
+      <h2>{product.brand} {product.name}</h2>
+      <p>
+        The tub people recognize before they read the card. It is in the {budgetTierLabel(product.budgetTier)} tier.
+        Check the live price before you buy. The 10 lb size is the same shake with more servings, if they can store it.
+      </p>
+      <table class="macros">
+        <tbody>
+          <tr><th scope="row">Budget</th><td>{budgetTierLabel(product.budgetTier)}</td></tr>
+          <tr><th scope="row">Protein</th><td class="num">{product.proteinPerServingG}g × {product.servings} servings</td></tr>
+          <tr><th scope="row">In the tub</th><td class="num">{totalProteinG(product).toLocaleString('en-US')}g</td></tr>
+        </tbody>
+      </table>
+      <div class="proscons">
+        <div>
+          <h3>Pros</h3>
+          <ul>{product.pros.map((item) => <li>{item}</li>)}</ul>
+        </div>
+        <div>
+          <h3>Cons</h3>
+          <ul>{product.cons.map((item) => <li>{item}</li>)}</ul>
+        </div>
+      </div>
+      <p class="fine">{product.editorialNote}</p>
+      <div class="actions">
+        <AffiliateLink product={product} />
+        <AffiliateLink product={product} merchant="brand" variant="quiet" label="Optimum Nutrition" />
+      </div>
+    </div>
+  </div>
+</section>

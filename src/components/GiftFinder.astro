@@ -1,0 +1,136 @@
+---
+import DisclosureNote from './DisclosureNote.astro';
+import ProductRow from './ProductRow.astro';
+import { productsByValue } from '../lib/catalog';
+
+const products = productsByValue();
+---
+<section class="finder" id="finder">
+  <div class="finder-bar">
+    <div class="container">
+      <div class="finder-compact">
+        <label>Who
+          <select data-filter-select="recipient" aria-label="Recipient">
+            <option value="all">All</option>
+            <option value="lifter">Lifter/Bodybuilder</option>
+            <option value="her">For Her</option>
+            <option value="stocking">Stocking Stuffers</option>
+            <option value="vegan">Vegan</option>
+            <option value="beginner">Beginners</option>
+          </select>
+        </label>
+        <label>Budget
+          <select data-filter-select="budget" aria-label="Budget">
+            <option value="all">All</option>
+            <option value="under-25">Under $25</option>
+            <option value="under-50">Under $50</option>
+            <option value="under-100">Under $100</option>
+            <option value="100-plus">$100+</option>
+          </select>
+        </label>
+        <label>Type
+          <select data-filter-select="type" aria-label="Type">
+            <option value="all">All</option>
+            <option value="powders">Powders</option>
+            <option value="bars">Bars</option>
+            <option value="snacks">Snacks & Chips</option>
+            <option value="rtd">RTD Shakes</option>
+            <option value="accessories">Accessories & Bundles</option>
+          </select>
+        </label>
+        <label class="sort-label" for="gift-sort">Sort
+          <select id="gift-sort">
+            <option value="value">Best value</option>
+            <option value="cost">Protein per dollar</option>
+            <option value="price">Budget, low to high</option>
+          </select>
+        </label>
+        <button class="filter-btn" type="button" id="gift-reset">Reset</button>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="finder-meta">
+      <p id="finder-count" aria-live="polite">{products.length} gifts</p>
+      <p class="fine">Powders include collagen. Collagen is not a complete muscle protein. Gear sorts last on value.</p>
+    </div>
+    <DisclosureNote />
+    <div id="catalog" class="catalog">
+      {products.map((product) => <ProductRow product={product} />)}
+    </div>
+    <p id="finder-empty" class="empty" hidden>Nothing in that combination. Reset a filter — bundles are assembled further down the page.</p>
+    <noscript><p class="fine">Filters run in the browser. Every gift is listed above in best-value order.</p></noscript>
+  </div>
+</section>
+
+<script>
+  const catalog = document.getElementById('catalog');
+  const count = document.getElementById('finder-count');
+  const empty = document.getElementById('finder-empty');
+  const sort = document.getElementById('gift-sort');
+  const reset = document.getElementById('gift-reset');
+
+  function budgetMatch(tier: string, ceiling: string): boolean {
+    if (ceiling === 'all') return true;
+    if (ceiling === '100-plus') return tier === '100-plus';
+    const rank: Record<string, number> = { 'under-25': 1, 'under-50': 2, 'under-100': 3, '100-plus': 4 };
+    return rank[tier] <= rank[ceiling];
+  }
+
+  function selected(group: string): string {
+    const control = document.querySelector(`[data-filter-select="${group}"]`);
+    return control instanceof HTMLSelectElement ? control.value : 'all';
+  }
+
+  function costOf(row: HTMLElement): number | null {
+    return row.dataset.cost ? Number(row.dataset.cost) : null;
+  }
+
+  function compare(a: HTMLElement, b: HTMLElement, mode: string): number {
+    const priceA = Number(a.dataset.price);
+    const priceB = Number(b.dataset.price);
+    const costA = costOf(a);
+    const costB = costOf(b);
+    if (mode === 'price') return priceA - priceB || (a.dataset.name || '').localeCompare(b.dataset.name || '');
+    if (costA == null && costB == null) return priceA - priceB;
+    if (costA == null) return 1;
+    if (costB == null) return -1;
+    if (costA !== costB) return costA - costB;
+    if (mode === 'value') {
+      const protein = Number(b.dataset.protein) - Number(a.dataset.protein);
+      if (protein) return protein;
+    }
+    return priceA - priceB;
+  }
+
+  function apply(): void {
+    if (!catalog || !count || !empty || !(sort instanceof HTMLSelectElement)) return;
+    const recipient = selected('recipient');
+    const budget = selected('budget');
+    const type = selected('type');
+    const rows = [...catalog.querySelectorAll<HTMLElement>('[data-product]')];
+    const visible: HTMLElement[] = [];
+    for (const row of rows) {
+      const recipients = (row.dataset.recipients || '').split(' ');
+      const show = (recipient === 'all' || recipients.includes(recipient))
+        && budgetMatch(row.dataset.budget || '', budget)
+        && (type === 'all' || row.dataset.type === type);
+      row.hidden = !show;
+      if (show) visible.push(row);
+    }
+    rows.sort((a, b) => Number(a.hidden) - Number(b.hidden) || compare(a, b, sort.value));
+    for (const row of rows) catalog.appendChild(row);
+    count.textContent = `${visible.length} gift${visible.length === 1 ? '' : 's'}`;
+    empty.hidden = visible.length !== 0;
+  }
+
+  document.querySelector('.finder-bar')?.addEventListener('change', () => apply());
+  document.getElementById('gift-reset')?.addEventListener('click', () => {
+    for (const control of document.querySelectorAll<HTMLSelectElement>('[data-filter-select]')) {
+      control.value = 'all';
+    }
+    if (sort instanceof HTMLSelectElement) sort.value = 'value';
+    apply();
+  });
+  sort?.addEventListener('change', () => apply());
+</script>
