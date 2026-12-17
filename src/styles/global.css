@@ -336,7 +336,19 @@ a.photo:hover img { transform: scale(1.045); }
 
 .bundle-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 96px)); gap: 8px; margin-bottom: 1rem; }
 .pick-cell { display: flex; align-items: center; gap: 0.8rem; }
-.pick-cell .photo { width: 58px; flex: none; padding: 6%; }
+/* Quick picks thumbnails: percentage padding resolves against the wide table cell, which crushed the photo to a speck. Use fixed sizes and px padding. */
+.pick-cell .photo {
+  width: 104px; height: 104px; flex: none; padding: 9px; border-radius: 14px;
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+.pick-cell > div { min-width: 0; }
+table.data tbody th .pick-cell { align-items: center; }
+table.data tbody tr > * { vertical-align: middle; }
+@media (max-width: 860px) {
+  .pick-cell .photo { width: 80px; height: 80px; padding: 7px; border-radius: 12px; }
+  .pick-cell { gap: 0.7rem; }
+}
 .pick { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 1.75rem; align-items: start; }
 .spot .photo-xl { max-width: 460px; width: 100%; }
 

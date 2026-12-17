@@ -138,18 +138,18 @@ export const guides: GuidePage[] = [
     path: '/guides/stocking-stuffers',
     metaTitle: 'Protein Stocking Stuffers',
     description:
-      'Protein stocking stuffers that fit: Pop-Tarts Protein, a Helimix, and what to leave out, including the 24-bag Quest chip pack. Sizes, prices, and gift tips.',
+      'Protein stocking stuffers that fit: a Helimix, an insulated Strada, and what to leave out, including the 24-bag Quest chip pack. Sizes, prices, and gift tips.',
     kicker: 'Gift guide',
     title: 'Stocking stuffers',
     deck: 'The constraint is the sock, then the price. A 12-pack of shakes is a doorstep.',
     paragraphs: [
-      'Most “stocking” protein on the internet is a 24-count box that would not fit in a duffel. Start with the object. A Pop-Tarts Protein box fits. A Helimix fits. A 12-pack of Premier does not. A 24-bag Quest chip club pack does not, and the bags crush if you try.',
-      'Under $25, this desk has three reference prices that qualify: the Pop-Tarts box, the Helimix, and the insulated Strada at a planning price of just under the line. David’s 6-bar sampler is the near miss. It is a better food gift and it does not make the cut.',
+      'Most “stocking” protein on the internet is a 24-count box that would not fit in a duffel. Start with the object. A Helimix fits. An insulated Strada fits. A 12-pack of Premier does not. A 24-bag Quest chip club pack does not, and the bags crush if you try.',
+      'Under $25, this desk has two reference prices that qualify: the Helimix, and the insulated Strada at a planning price of just under the line. David’s 6-bar sampler is the near miss. It is a better food gift and it does not make the cut.',
     ],
     tips: [
       {
-        title: 'Pair the pastry',
-        body: 'Ten grams of protein and a familiar frosting reads as a joke if it is the only thing in the stocking. Put the Helimix with it, or a note for the tub that is under the tree.',
+        title: 'Pair the small gift',
+        body: 'A single small item reads as a joke if it is the only thing in the stocking. Pair the Helimix with something else, or add a note for the tub that is under the tree.',
       },
       {
         title: 'Ship chips in their own box',
@@ -167,11 +167,7 @@ export const guides: GuidePage[] = [
     faqs: [
       {
         q: 'What actually fits in a stocking?',
-        a: 'A Pop-Tarts Protein box, a Helimix, a Built or Quest bar box if the stocking is generous, and maybe the David 6-pack. Premier, fairlife, any 5 lb tub, and the 24-bag Quest chip pack do not fit.',
-      },
-      {
-        q: 'Is a box of protein Pop-Tarts a real gift?',
-        a: 'It is a small gift. Ten grams is not twenty. They get eaten because they taste like the cereal aisle, and they feel like a gag if you do not pair them with anything else.',
+        a: 'A Helimix, an insulated Strada, a Built or Quest bar box if the stocking is generous, and maybe the David 6-pack. Premier, fairlife, any 5 lb tub, and the 24-bag Quest chip pack do not fit.',
       },
       {
         q: 'Will protein chips survive shipping?',
@@ -179,11 +175,10 @@ export const guides: GuidePage[] = [
       },
       {
         q: 'What is honestly under $25?',
-        a: 'Pop-Tarts Protein, the Helimix, and the insulated Strada are the under-$25 picks. David’s sampler, Premier, and the Quest bar box sit on the next page.',
+        a: 'The Helimix and the insulated Strada are the under-$25 picks. David’s sampler, Premier, and the Quest bar box sit on the next page.',
       },
     ],
     productSlugs: [
-      'poptarts-protein',
       'helimix-vortex',
       'strada-insulated',
       'built-puff-bars',
