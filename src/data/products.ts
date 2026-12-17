@@ -90,7 +90,7 @@ export const products: Product[] = [
     ],
     cons: [
       'A huge pouch to wrap, store, and actually finish',
-      'Listings at this size go in and out of a real Amazon offer',
+      'Listings at this size go in and out of stock',
     ],
     bestFor: 'A lifter with shelf space who will still be on chocolate in March',
     editorialNote:
@@ -190,7 +190,7 @@ export const products: Product[] = [
     ],
     bestFor: 'Someone who cares what else is in the tub besides protein',
     editorialNote:
-      'Say “one month” on the card so the tub does not look stingy next to Gold Standard. We did not lock an Amazon ASIN. The button under the brand name is the maker’s site; the Amazon button is a search.',
+      'Say “one month” on the card so the tub does not look stingy next to Gold Standard. We did not lock a specific product listing. The button under the brand name is the maker’s site; the price button runs a search.',
     directBrandUrl: 'https://www.transparentlabs.com/',
   },
   {
@@ -254,7 +254,7 @@ export const products: Product[] = [
     ],
     bestFor: 'A tested athlete who already knows the logo',
     editorialNote:
-      'This is not a first tub. The bag is small, the certification is the reason to spend the money, and a casual gym gift is better as Orgain. We did not lock an Amazon ASIN because the real checkout is the brand.',
+      'This is not a first tub. The bag is small, the certification is the reason to spend the money, and a casual gym gift is better as Orgain. We did not lock a specific product listing because the real checkout is the brand.',
     directBrandUrl: 'https://www.livemomentous.com/',
   },
   {
@@ -704,7 +704,7 @@ export const products: Product[] = [
     ],
     bestFor: 'Next to a tub, or alone if they already have one',
     editorialNote:
-      'This is the insulated stainless bottle. If the Amazon result is clear Tritan plastic, it is the wrong Strada. The gasket wants the top rack. It sits in the under-$25 tier, which makes it the gear end of a stocking, not the snack.',
+      'This is the insulated stainless bottle. If the listing shows clear Tritan plastic, it is the wrong Strada. The gasket wants the top rack. It sits in the under-$25 tier, which makes it the gear end of a stocking, not the snack.',
     directBrandUrl: 'https://www.blenderbottle.com/',
   },
   {

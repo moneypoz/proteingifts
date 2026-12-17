@@ -57,5 +57,5 @@ export function brandAttrs(product: Product): AffiliateAttrs | null {
 }
 
 export function amazonLabel(_product: Product): string {
-  return 'Check price on Amazon';
+  return 'Check price';
 }

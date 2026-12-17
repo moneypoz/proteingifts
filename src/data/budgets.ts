@@ -23,7 +23,7 @@ export const budgetPages: BudgetPage[] = [
     deck: 'Three things clear this line. One of them is not food. The famous tub does not.',
     paragraphs: [
       'A stocking budget and a protein budget stopped being the same number. The picks that still qualify are small on purpose: a pastry box, a finned shaker, and a stainless bottle sitting just under the cut. David’s six-bar sampler and Premier’s 12-pack are the near misses on the next page.',
-      'A pastry box has fewer grams than a tub, and a shaker has none. The tier tells you the budget. The live price is on Amazon.',
+      'A pastry box has fewer grams than a tub, and a shaker has none. The tier tells you the budget. Check the listing for the live price.',
     ],
   },
   {
@@ -64,7 +64,7 @@ export const budgetPages: BudgetPage[] = [
     title: '$100 and up',
     deck: 'Three tubs. The best protein-per-dollar on the site is the hardest one to wrap.',
     paragraphs: [
-      'This is the serious-gift page: Gold Standard in 5 lb and 10 lb, and Dymatize ISO100. The 10 lb tub wins the cost-per-100g column and loses on storage and on whether Amazon is even offering it. ISO100 is the isolate you buy because they asked, not because the math told you to.',
+      'This is the serious-gift page: Gold Standard in 5 lb and 10 lb, and Dymatize ISO100. The 10 lb tub wins the cost-per-100g column and loses on storage and on whether it is even in stock. ISO100 is the isolate you buy because they asked, not because the math told you to.',
       'The editor’s pick is the 5 lb chocolate tub. It is not the cheapest protein in the catalog. It is the one a recipient can identify before they read the card. The performance bundle under $120 lives with the assembled gifts, not as a single SKU.',
     ],
   },

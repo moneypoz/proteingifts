@@ -59,7 +59,7 @@ const specs = items.map((p) => ({
       <a class="btn-primary btn-block" data-field="link" {...amazonAttrs(first)}>{amazonLabel(first)}</a>
     </div>
   </div>
-  <p class="fine show-foot">{math.protein.toLocaleString('en-US')}g protein in this set. Live prices are on Amazon.</p>
+  <p class="fine show-foot">{math.protein.toLocaleString('en-US')}g protein in this set. Check the listing for live prices.</p>
 </div>
 
 <script type="application/json" id="gift-specs" set:html={JSON.stringify(specs)} />

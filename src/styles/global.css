@@ -402,3 +402,179 @@ table.data tbody th a:hover { color: var(--gold-2); }
   }
   body { padding-bottom: 76px; }
 }
+/* ---------- Hero gift shelf mockup ---------- */
+.gshelf { position: relative; }
+.gshelf-case {
+  position: relative;
+  border-radius: 26px;
+  padding: 18px 0 0;
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  background:
+    radial-gradient(80% 55% at 50% 0%, rgba(212, 175, 55, 0.16), transparent 70%),
+    linear-gradient(180deg, #17171b 0%, #0d0d10 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    inset 0 0 0 6px rgba(0, 0, 0, 0.35),
+    0 40px 80px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+.gshelf-case::before {
+  content: ""; position: absolute; inset: 7px; border-radius: 20px;
+  border: 1px solid rgba(212, 175, 55, 0.10); pointer-events: none; z-index: 3;
+}
+.gshelf-head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+  padding: 2px 24px 6px;
+}
+.gshelf-title {
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  background: linear-gradient(180deg, #f1d98a, #d4af37 60%, #b08d2a);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.gshelf-note { font-size: 0.74rem; color: var(--muted); letter-spacing: 0.01em; }
+.gshelf-tier { position: relative; }
+.gshelf-tier-label {
+  margin: 0; padding: 0.45rem 24px 0.3rem;
+  font-size: 0.62rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  color: rgba(230, 194, 90, 0.78);
+}
+.gshelf-row {
+  list-style: none; margin: 0; padding: 0 18px;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end; gap: 12px;
+  height: 200px; grid-template-rows: minmax(0, 1fr);
+}
+.gshelf-item { min-width: 0; height: 100%; min-height: 0; }
+.gshelf-item a {
+  display: flex; flex-direction: column; justify-content: flex-end; height: 100%;
+  text-decoration: none; position: relative;
+}
+.gshelf-pic {
+  flex: 1 1 auto; display: flex; align-items: flex-end; justify-content: center;
+  min-height: 0; position: relative; z-index: 1;
+}
+.gshelf-pic::before {
+  content: ""; position: absolute; left: 50%; bottom: -4px; width: 90%; height: 36%;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(212, 175, 55, 0.20), transparent 75%);
+  pointer-events: none;
+}
+.gshelf-pic img {
+  position: relative; margin-bottom: -4px; max-height: 100%; width: auto; max-width: 100%;
+  object-fit: contain; object-position: bottom center;
+  filter: drop-shadow(0 14px 14px rgba(0, 0, 0, 0.55));
+  transition: transform 0.2s ease;
+}
+.gshelf-item a:hover .gshelf-pic img { transform: translateY(-4px); }
+.gshelf-board {
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+  padding: 7px 18px 8px;
+  background: linear-gradient(180deg, #3a3326 0%, #221e17 32%, #12100d 100%);
+  border-top: 1px solid rgba(241, 217, 138, 0.75);
+  box-shadow: 0 14px 22px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 236, 179, 0.25);
+}
+.gshelf-board::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, #f1d98a 20%, #d4af37 50%, #f1d98a 80%, transparent);
+}
+.gshelf-cap {
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center; line-height: 1.2; min-width: 0;
+}
+.gshelf-brand { font-size: 0.72rem; font-weight: 700; color: #f1d98a; letter-spacing: 0.01em; white-space: nowrap; }
+.gshelf-name { font-size: 0.66rem; color: #b3b3bb; white-space: nowrap; }
+.gshelf-foot { display: none; }
+.gshelf-tier:last-of-type .gshelf-board { padding-bottom: 12px; }
+
+/* per-product sizing so each piece sits naturally on its shelf */
+.gshelf-barebells-classics-variety img { height: 100%; }
+.gshelf-quest-cookie-dough-bars img { width: 100%; }
+.gshelf-built-puff-brownie-batter img { width: 100%; }
+.gshelf-quest-chips-variety img { width: 100%; }
+.gshelf-core-power-elite img { height: 94%; }
+.gshelf-righteous-felon-sampler img { height: 100%; }
+.gshelf-david-variety img { height: 92%; }
+.gshelf-trubar-founder-favorites img { width: 100%; }
+
+@media (max-width: 860px) {
+  .gshelf-case { padding-top: 12px; border-radius: 22px; }
+  .gshelf-head { padding: 0 16px 2px; }
+  .gshelf-tier-label { padding: 0.35rem 16px 0.2rem; font-size: 0.58rem; }
+  .gshelf-row { height: 114px; gap: 8px; padding: 0 10px; }
+  .gshelf-board { padding-top: 5px; padding-bottom: 5px; }
+  .gshelf-tier:last-of-type .gshelf-board { padding-bottom: 8px; }
+  .gshelf-board { gap: 4px; padding: 6px 8px 7px; }
+  .gshelf-brand { font-size: 0.62rem; }
+  .gshelf-name { font-size: 0.55rem; }
+  .gshelf-note { font-size: 0.7rem; }
+}
+
+/* v2: five best sellers on top, three unusual finds below */
+.gshelf-cols-5 .gshelf-row, .gshelf-cols-5 .gshelf-board { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.gshelf-cols-3 .gshelf-row, .gshelf-cols-3 .gshelf-board { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.gshelf-cols-5 .gshelf-row { gap: 10px; }
+.gshelf-cols-5 .gshelf-board { gap: 10px; }
+.gshelf-cols-3 .gshelf-row { height: 214px; }
+.gshelf-cols-3 .gshelf-david-variety img { height: 88%; }
+.gshelf-cols-3 .gshelf-trubar-founder-favorites img { width: 78%; }
+.gshelf-cols-3 .gshelf-righteous-felon-sampler img { height: 100%; }
+
+@media (max-width: 860px) {
+  /* keep the shelf and its labels above the sticky Find a gift bar */
+  .hero { padding-top: 0.9rem; gap: 0.9rem; padding-bottom: 1.5rem; }
+  .hero h1 { margin-bottom: 0.65rem; }
+  .hero .deck { margin-bottom: 0.9rem; }
+  .hero .budget-pills { margin-bottom: 1rem; }
+  .gshelf-cols-5 .gshelf-row, .gshelf-cols-5 .gshelf-board { gap: 5px; }
+  .gshelf-cols-5 .gshelf-row { padding: 0 8px; }
+  .gshelf-cols-5 .gshelf-board { padding-left: 6px; padding-right: 6px; }
+  .gshelf-cols-5 .gshelf-name { font-size: 0.5rem; white-space: normal; line-height: 1.15; }
+  .gshelf-cols-5 .gshelf-cap { padding: 0 1px; }
+  .gshelf-cols-5 .gshelf-brand { font-size: 0.58rem; }
+  .gshelf-cols-3 .gshelf-row { height: 114px; }
+  .gshelf { margin-bottom: 28px; }
+}
+
+/* v3: size the shelf items by visual weight, with columns matched to each product */
+.gshelf-cols-5 .gshelf-row,
+.gshelf-cols-5 .gshelf-board { grid-template-columns: 0.88fr 1.547fr 0.44fr 1.655fr 1.683fr; }
+.gshelf { container-type: inline-size; }
+.gshelf-cols-5 .gshelf-row { height: 22cqw; }
+.gshelf-board { position: relative; }
+.gshelf-board { display: block; min-height: 46px; }
+.gshelf-board .gshelf-cap { position: absolute; top: 7px; transform: translateX(-50%); width: max-content; }
+.gshelf-cols-5 .gshelf-board .gshelf-cap:nth-child(1) { left: 10.1%; }
+.gshelf-cols-5 .gshelf-board .gshelf-cap:nth-child(2) { left: 28.8%; }
+.gshelf-cols-5 .gshelf-board .gshelf-cap:nth-child(3) { left: 46.6%; }
+.gshelf-cols-5 .gshelf-board .gshelf-cap:nth-child(4) { left: 63.1%; }
+.gshelf-cols-5 .gshelf-board .gshelf-cap:nth-child(5) { left: 87.5%; }
+.gshelf-cols-3 .gshelf-board .gshelf-cap:nth-child(1) { left: 19.6%; }
+.gshelf-cols-3 .gshelf-board .gshelf-cap:nth-child(2) { left: 50.4%; }
+.gshelf-cols-3 .gshelf-board .gshelf-cap:nth-child(3) { left: 81.3%; }
+.gshelf-cols-5 .gshelf-item img { width: 100%; height: auto; max-height: none; }
+.gshelf-cols-3 .gshelf-row,
+.gshelf-cols-3 .gshelf-board { grid-template-columns: 1fr 0.746fr 1.05fr; }
+.gshelf-cols-3 .gshelf-row { height: 35cqw; }
+.gshelf-cols-3 .gshelf-item img { width: 100%; height: auto; max-height: none; }
+.gshelf-cols-3 .gshelf-trubar-founder-favorites img { width: 100%; }
+
+@container (max-width: 590px) {
+  .gshelf-board { min-height: 52px; }
+  .gshelf-board .gshelf-cap { top: 6px; }
+  .gshelf-cols-5 .gshelf-board .gshelf-cap { max-width: 16.5cqw; }
+  .gshelf-cols-5 .gshelf-name { white-space: normal; line-height: 1.15; }
+  .gshelf-cols-5 .gshelf-board .gshelf-cap:nth-child(1) { left: 9.6%; }
+  .gshelf-cols-5 .gshelf-board .gshelf-cap:nth-child(2) { left: 28.2%; }
+  .gshelf-cols-5 .gshelf-board .gshelf-cap:nth-child(3) { left: 44.6%; }
+  .gshelf-cols-5 .gshelf-board .gshelf-cap:nth-child(4) { left: 61.6%; }
+  .gshelf-cols-5 .gshelf-board .gshelf-cap:nth-child(5) { left: 87.2%; }
+}
+
+
+/* v3: bring the unusual-finds row closer to the best-sellers scale */
+.gshelf-cols-3 .gshelf-row,
+.gshelf-cols-3 .gshelf-board { grid-template-columns: 1fr 0.746fr 1.05fr; }
+.gshelf-cols-3 .gshelf-row { height: 31cqw; }
+.gshelf-cols-3 .gshelf-item img { width: 87%; }
+.gshelf-cols-3 .gshelf-trubar-founder-favorites img { width: 87%; }

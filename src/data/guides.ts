@@ -47,7 +47,7 @@ export const guides: GuidePage[] = [
     faqs: [
       {
         q: 'Is the 10 lb tub a better gift than the 5 lb?',
-        a: 'Per 100 grams of protein, the 10 lb Double Rich Chocolate is the better rate on this desk, and the reference price is much higher. Buy it if they have the shelf and you have checked that Amazon is actually selling it. Buy the 5 lb if you want the recognizable tub without the storage problem.',
+        a: 'Per 100 grams of protein, the 10 lb Double Rich Chocolate is the better rate on this desk, and the reference price is much higher. Buy it if they have the shelf and you have checked that it is actually in stock. Buy the 5 lb if you want the recognizable tub without the storage problem.',
       },
       {
         q: 'Why is ISO100 so much more expensive here?',

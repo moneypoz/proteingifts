@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import GiftTable from '../components/GiftTable.astro';
+import GiftShelf from '../components/GiftShelf.astro';
 import TopPicks from '../components/TopPicks.astro';
 import GiftFinder from '../components/GiftFinder.astro';
 import Spotlight from '../components/Spotlight.astro';
@@ -29,7 +29,7 @@ const title = 'Protein Gifts for Every Budget | ProteinGifts.com';
         <a class="btn-quiet" href="#editors-pick">Top pick</a>
       </div>
     </div>
-    <GiftTable />
+    <GiftShelf />
   </div>
   <TopPicks />
   <GiftFinder />
@@ -37,7 +37,7 @@ const title = 'Protein Gifts for Every Budget | ProteinGifts.com';
   <BundleList
     bundles={bundles}
     heading="Ready-made gift sets"
-    intro="Three kits. Each line is a real product. The live price is on Amazon."
+    intro="Three kits. Each line is a real product. Check the listing for the live price."
   />
   <GuideIndex />
   <MethodologyStrip />
